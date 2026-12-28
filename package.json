@@ -33,7 +33,7 @@
   },
   "packageManager": "pnpm@12.31.0",
   "dependencies": {
-    "diff": "9.0.0",
+    "diff": "10.0.1",
     "webextension-polyfill": "0.12.0"
   }
 }
