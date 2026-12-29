@@ -221,6 +221,13 @@ html:not(.ghflex-wide-layout-disabled)
   max-width: none;
 }
 
+/* Pull request conversation */
+html:not(.ghflex-wide-layout-disabled)
+  #ui-service-main-content
+  div[class^="prc-PageLayout-ContentWrapper-"] {
+  max-width: none;
+}
+
 /* Page header of releases, tags, branches, actions, pull requests, discussions */
 html:not(.ghflex-wide-layout-disabled)
   :is(.application-main, #ui-service-main-content)
