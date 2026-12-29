@@ -60,9 +60,10 @@ Repo home, `/blob/main/README.md`, `/tree/main/src`, `/pull/<n>`, `/pull/<n>/fil
 
 ## GitHub DOM patterns seen so far
 
-- CSS module classes flip between `Component-module__name__hash` and `name__hash`. Match the
-  stable part with `[class*="name"]`, never the `-module__` prefix.
-- Some pages (repo home, code view) render in `main#ui-service-main-content` without
+- CSS module classes flip between `Component-module__name__hash`, `name__hash` and
+  `Component-module_hash_name`. Match the stable part with `[class*="name"]`, never the
+  `-module__` prefix.
+- Some pages (repo home, code view, and issues for some signed-in accounts) render in `main#ui-service-main-content` without
   `.application-main`. Scope rules to `:is(.application-main, #ui-service-main-content)`.
 - Primer classes keep the `prc-<Component>-<Part>-<hash>` shape; `[class*="prc-PageLayout-Content-"]` is stable.
 - Dialogs are now `[role="dialog"]` Primer dialogs, not `.Box--overlay`.
