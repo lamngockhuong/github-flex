@@ -153,6 +153,10 @@ zip -r github-flex-source.zip src/ scripts/ package.json pnpm-lock.yaml biome.js
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-サポート-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/lamngockhuong)
 [![MoMo](https://img.shields.io/badge/MoMo-サポート-ae2070)](https://me.momo.vn/khuong)
 
+## クレジット
+
+- GIF検索には、[@aldilaff](https://github.com/aldilaff)さんの[github-gifs](https://github.com/aldilaff/github-gifs)（Giphy APIのプロキシとして動作するCloudflare Worker）を利用しています。公開していただきありがとうございます。
+
 ## 他のプロジェクト
 
 - [Termote](https://github.com/lamngockhuong/termote) - モバイル/デスクトップからPWAでCLIツール（Claude Code、GitHub Copilot、任意のターミナル）をリモート操作
