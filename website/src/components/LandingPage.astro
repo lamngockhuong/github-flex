@@ -10,12 +10,12 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 
 const screenshots = [
-  { src: "/screenshots/wide-layout.svg", alt: "Wide Layout" },
-  { src: "/screenshots/table-expand.svg", alt: "Table Expand" },
-  { src: "/screenshots/lightbox.svg", alt: "Image Lightbox" },
-  { src: "/screenshots/gif-picker.svg", alt: "GIF Picker" },
-  { src: "/screenshots/sidebar-toggle.svg", alt: "Sidebar Toggle" },
-  { src: "/screenshots/edit-history.svg", alt: "Edit History" },
+  { src: "/screenshots/wide-layout.webp", alt: "Wide Layout" },
+  { src: "/screenshots/table-expand.webp", alt: "Table Expand" },
+  { src: "/screenshots/edit-history.webp", alt: "Edit History" },
+  { src: "/screenshots/lightbox.webp", alt: "Image Lightbox" },
+  { src: "/screenshots/gif-picker.webp", alt: "GIF Picker" },
+  { src: "/screenshots/sidebar-toggle.webp", alt: "Sidebar Toggle" },
 ];
 ---
 
@@ -169,6 +169,8 @@ const screenshots = [
           <img
             src={screenshot.src}
             alt={screenshot.alt}
+            width="1280"
+            height="800"
             class="w-full h-auto"
             loading="lazy"
           />

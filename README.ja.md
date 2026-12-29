@@ -52,7 +52,7 @@
 GitHubのインターフェースを生産性向上機能で強化するクロスブラウザ拡張機能（Chrome & Firefox）。
 
 <p align="center">
-  <img src="assets/promo-banner-1280x800.svg" alt="GitHub Flex" width="640" />
+  <img src="website/public/screenshots/overview.webp" alt="GitHub Flex" width="640" />
 </p>
 
 ## 機能
@@ -65,12 +65,16 @@ GitHubのインターフェースを生産性向上機能で強化するクロ�
 - **編集履歴** - split/unified/previewモードでコメント編集の差分を表示
 
 <p align="center">
-  <img src="assets/promo-02-wide-layout-1280x800.svg" alt="ワイドレイアウト" width="400" />
-  <img src="assets/promo-03-lightbox-1280x800.svg" alt="画像ライトボックス" width="400" />
+  <img src="website/public/screenshots/wide-layout.webp" alt="ワイドレイアウト" width="400" />
+  <img src="website/public/screenshots/table-expand.webp" alt="テーブル拡大" width="400" />
 </p>
 <p align="center">
-  <img src="assets/promo-04-gif-picker-1280x800.svg" alt="GIFピッカー" width="400" />
-  <img src="assets/promo-05-sidebar-toggle-1280x800.svg" alt="サイドバー切替" width="400" />
+  <img src="website/public/screenshots/edit-history.webp" alt="編集履歴" width="400" />
+  <img src="website/public/screenshots/lightbox.webp" alt="画像ライトボックス" width="400" />
+</p>
+<p align="center">
+  <img src="website/public/screenshots/gif-picker.webp" alt="GIFピッカー" width="400" />
+  <img src="website/public/screenshots/sidebar-toggle.webp" alt="サイドバー切替" width="400" />
 </p>
 
 ## インストール
