@@ -225,7 +225,7 @@ export const featureName = {
   1. Adds toggle button to repository navigation
   2. Alt+M shortcut toggles `.ghflex-sidebar-hidden` class
   3. State stored in localStorage: `ghflex-zen-hidden` (true/false)
-  4. CSS hides `.Layout-sidebar` when class active
+  4. CSS hides the right metadata sidebar when class active; left panes (`data-position="start"`, such as the file tree) are never matched
 - **State:** `{ button: null, boundToggle: null }`
 - **Events:** Click (toggle), keydown (Alt+M)
 
