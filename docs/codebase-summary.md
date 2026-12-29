@@ -2,14 +2,14 @@
 
 ## Overview
 
-GitHub Flex is a cross-browser Manifest V3 extension (Chrome & Firefox) enhancing GitHub's interface with 6 productivity features. Built with vanilla JavaScript, one runtime dependency (`diff` for word-level diffing), ~3000 LOC total.
+GitHub Flex is a cross-browser Manifest V3 extension (Chrome & Firefox) enhancing GitHub's interface with 6 productivity features. Built with vanilla JavaScript, one runtime dependency (`diff` for word-level diffing), ~3700 lines of JavaScript.
 
 ## Project Statistics
 
-- **Total Files:** ~20 source files
-- **Total LOC:** ~3000 lines
+- **Total Files:** 26 JavaScript source files (tests excluded)
+- **Total LOC:** ~3700 lines of JavaScript
 - **Languages:** JavaScript (ES Modules), CSS, HTML
-- **Bundle Output:** 3 entry points (early-inject, content script, popup)
+- **Bundle Output:** 4 entry points (early-inject, content script, popup, service worker)
 - **External Services:** 1 (GIF API proxy)
 - **Runtime Dependencies:** 1 (`diff` library for word-level diff computation)
 
@@ -19,43 +19,47 @@ GitHub Flex is a cross-browser Manifest V3 extension (Chrome & Firefox) enhancin
 github-flex/
 ├── src/
 │   ├── background/
-│   │   └── service-worker.js          # Extension lifecycle, context menu, image proxy (110 LOC)
+│   │   ├── service-worker.js          # Extension lifecycle, context menu, message routing (57 LOC)
+│   │   └── proxy-fetch.js             # GIF API and GIPHY image fetch proxies (59 LOC)
 │   ├── content/
-│   │   ├── main.js                    # Feature initialization (70 LOC)
+│   │   ├── main.js                    # Feature initialization (72 LOC)
 │   │   ├── early-inject.js            # FOUC prevention (document_start) (17 LOC)
 │   │   ├── features/
 │   │   │   ├── wide-layout.js         # Full viewport width (20 LOC)
 │   │   │   ├── table-expand.js        # Expandable tables controller (244 LOC)
 │   │   │   ├── table-column-resize.js # Drag-to-resize table columns (176 LOC)
 │   │   │   ├── table-column-toggle.js # Hide/show table columns (104 LOC)
-│   │   │   ├── table-cell-clamp.js    # Clamp oversized cell height/column width (187 LOC)
-│   │   │   ├── table-utils.js         # Shared table key, storage and toolbar-button helpers (65 LOC)
-│   │   │   ├── image-lightbox.js      # Image zoom overlay (318 LOC)
-│   │   │   ├── gif-picker.js          # GIF search modal (656 LOC)
-│   │   │   ├── sidebar-toggle.js      # Sidebar toggle with Alt+M (335 LOC)
-│   │   │   ├── edit-history.js        # Edit history main controller (108 LOC)
-│   │   │   ├── edit-history-ui.js     # Enhanced diff overlay UI (349 LOC)
+│   │   │   ├── table-cell-clamp.js    # Clamp oversized cell height/column width (217 LOC)
+│   │   │   ├── table-utils.js         # Shared table key, storage and toolbar-button helpers (69 LOC)
+│   │   │   ├── image-lightbox.js      # Image zoom overlay (353 LOC)
+│   │   │   ├── gif-picker.js          # GIF search modal (661 LOC)
+│   │   │   ├── sidebar-toggle.js      # Sidebar toggle with Alt+M (342 LOC)
+│   │   │   ├── edit-history.js        # Edit history main controller (128 LOC)
+│   │   │   ├── edit-history-modal.js  # Focus and Esc handling for the overlay (66 LOC)
+│   │   │   ├── edit-history-ui.js     # Enhanced diff overlay UI (355 LOC)
 │   │   │   ├── edit-history-diff.js   # Word-level diff computation (42 LOC)
-│   │   │   ├── edit-history-parser.js # GitHub dialog DOM parser (93 LOC)
-│   │   │   └── edit-history-markdown.js # Safe markdown-to-DOM renderer (298 LOC)
+│   │   │   ├── edit-history-parser.js # GitHub dialog DOM parser (95 LOC)
+│   │   │   └── edit-history-markdown.js # Safe markdown-to-DOM renderer (335 LOC)
 │   │   └── styles/
 │   │       ├── wide-layout.css
 │   │       ├── table-expand.css
 │   │       ├── image-lightbox.css
 │   │       ├── gif-picker.css
 │   │       ├── sidebar-toggle.css
-│   │       └── edit-history.css       # Enhanced diff viewer styles (435 LOC)
+│   │       └── edit-history.css       # Enhanced diff viewer styles (451 LOC)
 │   ├── popup/
 │   │   ├── popup.html                 # Settings UI
 │   │   ├── popup.css                  # Popup styles
-│   │   └── popup.js                   # Toggle handlers (43 LOC)
+│   │   └── popup.js                   # Toggle handlers (48 LOC)
 │   └── shared/
-│       ├── constants.js               # Settings defaults, keys, external links (57 LOC)
+│       ├── constants.js               # Settings defaults, keys, external links (66 LOC)
 │       ├── storage.js                 # chrome.storage wrapper (33 LOC)
+│       ├── url-safety.js              # URL validation for untrusted links and images (60 LOC)
+│       ├── markdown-safety.js         # Escapes untrusted text placed in markdown (48 LOC)
 │       ├── dom.js                     # Safe DOM utilities for Firefox compliance (18 LOC)
 │       └── icons.js                   # SVG icon strings (21 LOC)
 ├── scripts/
-│   └── build.js                       # esbuild bundler (93 LOC)
+│   └── build.js                       # esbuild bundler (185 LOC)
 ├── _locales/
 │   ├── en/messages.json               # i18n strings (English - default)
 │   ├── ja/messages.json               # i18n strings (Japanese)
@@ -187,8 +191,8 @@ export const featureName = {
 - **Submodules:**
   - `table-column-resize.js` (176 LOC): resize handles, drag events, width persistence keyed by header text and expand state (collapsed/expanded kept separately)
   - `table-column-toggle.js` (104 LOC): per-column hide/show buttons, "restore all" control
-  - `table-cell-clamp.js` (211 LOC): oversized-cell clamping, overflow detection, click-to-open-row, per-table unclamp toggle persisted in localStorage (`ghflex-table-cells-unclamped`, keyed by `getTableKey()`); also applied to the fullscreen clone via its own toolbar button
-  - `table-utils.js` (65 LOC): shared `getTableKey()`, storage-entry and toolbar-button helpers used by the three submodules above and by the controller
+  - `table-cell-clamp.js` (217 LOC): oversized-cell clamping, overflow detection, click-to-open-row, per-table unclamp toggle persisted in localStorage (`ghflex-table-cells-unclamped`, keyed by `getTableKey()`); also applied to the fullscreen clone via its own toolbar button
+  - `table-utils.js` (69 LOC): shared `getTableKey()`, storage-entry and toolbar-button helpers used by the three submodules above and by the controller
 - **State:** `{ expandedState: {}, fullscreenTable: null }`
 - **Events:** Click (toggle, cell expand), Esc (exit fullscreen), mousedown/move/up (column resize)
 
@@ -241,14 +245,14 @@ export const featureName = {
   6. Word-level diffing via `diff` library (computeWordDiff)
   7. Preview mode renders markdown with diff highlighting
 - **Submodules:**
-  - `edit-history-modal.js`: Keeps focus and Esc inside the overlay while GitHub's dialog stays open underneath
-  - `edit-history-parser.js` (93 LOC): Finds dialog, extracts diff data and metadata (author, avatar, timestamp)
-  - `edit-history-ui.js` (349 LOC): Overlay panel with header, toggle group, side-by-side/unified/preview views, synced scrolling, footer stats
+  - `edit-history-modal.js` (66 LOC): Keeps focus and Esc inside the overlay while GitHub's dialog stays open underneath
+  - `edit-history-parser.js` (95 LOC): Finds dialog, extracts diff data and metadata (author, avatar, timestamp)
+  - `edit-history-ui.js` (355 LOC): Overlay panel with header, toggle group, side-by-side/unified/preview views, synced scrolling, footer stats
   - `edit-history-diff.js` (42 LOC): Word-level diff computation, side-by-side/unified segment builders, stats (+/- word counts)
-  - `edit-history-markdown.js` (298 LOC): XSS-safe markdown-to-DOM renderer (headers, lists, tables, code blocks, blockquotes, inline formatting)
+  - `edit-history-markdown.js` (335 LOC): XSS-safe markdown-to-DOM renderer (headers, lists, tables, code blocks, blockquotes, inline formatting)
 - **State:** `{ enabled, observer, pollTimer }`
 - **Events:** MutationObserver (dialog detection), click (button, overlay), keydown (Esc to close)
-- **Default:** Disabled (opt-in via settings)
+- **Default:** Enabled
 - **Security:** No innerHTML with user data; markdown renderer creates DOM elements directly
 
 ### Shared Utilities
@@ -264,7 +268,7 @@ SETTINGS_DEFAULTS = {
   imageLightbox: true,
   gifPicker: true,
   sidebarToggle: true,
-  editHistory: false,
+  editHistory: true,
 };
 
 STORAGE_KEYS = { SETTINGS: "settings" };
@@ -692,7 +696,7 @@ pnpm dev         # Watch mode (auto-rebuild)
 
 - Node.js 22.12+
 - pnpm 12.14.0+
-- Chrome 88+ or Firefox 112+
+- Chrome 88+ or Firefox 142+
 
 ## Security Considerations
 
@@ -730,7 +734,7 @@ pnpm dev         # Watch mode (auto-rebuild)
 2. **Mobile GitHub:** Not tested (Chrome desktop only)
 3. **GitHub Updates:** May break if GitHub changes DOM structure
 4. **Offline Mode:** GIF picker requires network, other features work offline
-5. **Browser Support:** Chrome 88+ and Firefox 112+ (Manifest V3, no Safari)
+5. **Browser Support:** Chrome 88+ and Firefox 142+ (Manifest V3, no Safari)
 
 ## Future Enhancement Areas
 
@@ -764,7 +768,7 @@ pnpm dev         # Watch mode (auto-rebuild)
 
 ### Build Failures
 
-- Node version: `node --version` (should be 18+)
+- Node version: `node --version` (should be 22.12+)
 - Clean rebuild: `rm -rf dist/ && pnpm build`
 - Check esbuild errors in console
 
@@ -772,16 +776,16 @@ pnpm dev         # Watch mode (auto-rebuild)
 
 | Component      | Primary File(s)       | LOC | Complexity                             |
 | -------------- | --------------------- | --- | -------------------------------------- |
-| Edit History   | edit-history*.js (×5) | 890 | High (diff, markdown, overlay, parser) |
-| GIF Picker     | gif-picker.js         | 656 | High (API, state, sanitization)        |
-| Sidebar Toggle | sidebar-toggle.js     | 335 | Medium (keyboard, persistence)         |
-| Image Lightbox | image-lightbox.js     | 318 | Medium (transforms, events)            |
-| Table Expand   | table-expand.js + table-column-resize.js + table-column-toggle.js + table-cell-clamp.js + table-utils.js | 776 | Medium (state, observer, column resize/toggle, cell clamp) |
-| Build System   | build.js              | 178 | Medium (esbuild, multi-browser)        |
-| Service Worker | service-worker.js     | 110 | Medium (context menu, image proxy)     |
-| Main Entry     | main.js               | 70  | Low (initialization logic)             |
-| Constants      | constants.js          | 57  | Low (static config, external links)    |
-| Popup          | popup.js              | 43  | Low (checkbox handlers)                |
+| Edit History   | edit-history*.js (×6) | 1021 | High (diff, markdown, overlay, parser) |
+| GIF Picker     | gif-picker.js         | 661 | High (API, state, sanitization)        |
+| Sidebar Toggle | sidebar-toggle.js     | 342 | Medium (keyboard, persistence)         |
+| Image Lightbox | image-lightbox.js     | 353 | Medium (transforms, events)            |
+| Table Expand   | table-expand.js + table-column-resize.js + table-column-toggle.js + table-cell-clamp.js + table-utils.js | 810 | Medium (state, observer, column resize/toggle, cell clamp) |
+| Build System   | build.js              | 185 | Medium (esbuild, multi-browser)        |
+| Service Worker | service-worker.js + proxy-fetch.js | 116 | Medium (context menu, fetch proxies) |
+| Main Entry     | main.js               | 72  | Low (initialization logic)             |
+| Constants      | constants.js          | 66  | Low (static config, external links)    |
+| Popup          | popup.js              | 48  | Low (checkbox handlers)                |
 | Storage        | storage.js            | 33  | Low (wrapper functions)                |
 | Icons          | icons.js              | 21  | Low (SVG strings)                      |
 | Wide Layout    | wide-layout.js        | 20  | Low (CSS-only)                         |

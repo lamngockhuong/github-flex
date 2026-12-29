@@ -138,7 +138,7 @@ zip -r github-flex-source.zip src/ scripts/ package.json pnpm-lock.yaml biome.js
 
 ## 技術スタック
 
-- Manifest V3 (Chrome 88+, Firefox 112+)
+- Manifest V3 (Chrome 88+, Firefox 142+)
 - webextension-polyfill（クロスブラウザAPI互換性）
 - Vanilla JavaScript (ES Modules)
 - esbuild（バンドラー）

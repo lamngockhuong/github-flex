@@ -84,7 +84,7 @@ Note: The Edit History feature is split across multiple files (`edit-history.js`
 
 ### Build System
 
-Custom esbuild script (`scripts/build.js`) bundles content script and popup JS to IIFE format targeting Chrome 88+ and Firefox 112+. Produces separate dist folders: `dist/chrome/` and `dist/firefox/` with browser-specific manifest configurations. Use `--chrome`, `--firefox` flags to build single browser, or both by default.
+Custom esbuild script (`scripts/build.js`) bundles content script and popup JS to IIFE format targeting Chrome 88+ and Firefox 142+. Produces separate dist folders: `dist/chrome/` and `dist/firefox/` with browser-specific manifest configurations. Use `--chrome`, `--firefox` flags to build single browser, or both by default.
 
 ### Key Files
 

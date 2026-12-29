@@ -116,7 +116,7 @@ Enhance GitHub's web interface with productivity features while maintaining nati
 #### NFR2: Compatibility
 
 - **Chrome Version:** 88+ (Manifest V3 baseline)
-- **Firefox Version:** 112+ (Manifest V3 support)
+- **Firefox Version:** 142+ (`strict_min_version`, needed for `data_collection_permissions`)
 - **GitHub:** github.com and gist.github.com
 - **Conflict Handling:** Graceful degradation if GitHub updates DOM structure
 - **Cross-browser API:** webextension-polyfill abstracts browser-specific APIs
@@ -145,7 +145,7 @@ Enhance GitHub's web interface with productivity features while maintaining nati
 
 ### Browser APIs
 
-- Manifest V3 for Chrome 88+ and Firefox 112+
+- Manifest V3 for Chrome 88+ and Firefox 142+
 - Chrome: service_worker background model; Firefox: background scripts
 - browser.storage.sync for cross-device settings (via webextension-polyfill)
 - localStorage for per-page ephemeral state
@@ -255,7 +255,7 @@ Enhance GitHub's web interface with productivity features while maintaining nati
 
 ### Runtime
 
-- Chrome 88+ or Firefox 112+ (Manifest V3)
+- Chrome 88+ or Firefox 142+ (Manifest V3)
 - webextension-polyfill 0.12.0+
 - diff (word-level diff computation for Edit History)
 - Cloudflare Worker at <https://github-gifs.aldilaff6545.workers.dev>
