@@ -370,6 +370,8 @@ closeLightbox()
         └─► Resets state: {scale: 1, position: {x: 0, y: 0}}
 ```
 
+**Stacking over a fullscreen table:** the lightbox can be opened from an image inside the fullscreen table overlay, so its z-index (100003) is one above that overlay (100002). Its keydown listener runs in the capture phase and stops Esc from propagating, so one Esc closes only the lightbox. `closeLightbox()` keeps the page scroll lock while a fullscreen table is still open.
+
 **Why Transforms?** GPU-accelerated, no reflow. Better performance than changing width/height.
 
 ### GIF Picker
