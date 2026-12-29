@@ -37,25 +37,25 @@ Lightweight, open-source, and built with Manifest V3. No data collection, no tra
 
 ### Vietnamese (vi)
 
-GitHub Flex bổ sung những tính năng giúp bạn làm việc trên GitHub nhanh, thoải mái và tập trung hơn.
+GitHub Flex bổ sung cho GitHub nhiều tính năng hữu ích, giúp công việc hằng ngày của bạn trôi chảy và hiệu quả hơn.
 
 Tính năng:
 
-• Bố cục rộng (Wide Layout): Mở rộng trang GitHub ra toàn bộ chiều ngang cửa sổ trình duyệt. Bớt khoảng trống thừa, xem được nhiều code, diff và nội dung hơn cùng lúc.
+• Bố cục rộng (Wide Layout): Hiển thị trang GitHub tràn hết chiều ngang cửa sổ trình duyệt. Không còn khoảng trống thừa, bạn xem được nhiều code, diff và nội dung hơn cùng lúc.
 
-• Mở rộng bảng (Table Expand): Mở rộng bảng lớn, kéo để thay đổi độ rộng cột và ẩn/hiện từng cột. Các ô quá cao tự động thu gọn để bảng dễ đọc hơn; nhấp vào ô đã thu gọn để mở toàn bộ hàng, hoặc bỏ giới hạn chiều cao cho cả bảng. Bạn cũng có thể xem bảng ở chế độ toàn màn hình. Các thiết lập như độ rộng cột, cột đang ẩn và trạng thái mở rộng đều được ghi nhớ khi tải lại trang.
+• Mở rộng bảng (Table Expand): Mở rộng bảng lớn, kéo để chỉnh độ rộng cột, ẩn/hiện từng cột. Ô quá cao được tự động thu gọn cho dễ đọc; nhấp vào ô đó để mở cả hàng, hoặc bỏ thu gọn cho toàn bộ bảng. Bạn cũng có thể xem bảng toàn màn hình. Độ rộng cột, cột đang ẩn và trạng thái mở rộng vẫn giữ nguyên khi bạn tải lại trang.
 
-• Xem ảnh toàn màn hình (Image Lightbox): Nhấp vào bất kỳ ảnh nào trên GitHub để mở trong lớp phủ toàn màn hình. Xem kỹ ảnh chụp màn hình, sơ đồ và nội dung trực quan mà không cần mở tab mới.
+• Xem ảnh toàn màn hình (Image Lightbox): Nhấp vào bất kỳ ảnh nào trên GitHub để xem toàn màn hình. Xem kỹ ảnh chụp màn hình, sơ đồ và các hình ảnh khác mà không cần mở tab mới.
 
-• Chèn GIF (GIF Picker): Chèn GIF thẳng vào bình luận, issue và pull request. Tìm nhanh trong thư viện GIF của GIPHY để cuộc trò chuyện sinh động hơn.
+• Chèn GIF (GIF Picker): Chèn GIF thẳng vào bình luận, issue và pull request. Tìm trong kho GIF khổng lồ của GIPHY để bày tỏ cảm xúc và giúp cuộc trò chuyện vui hơn.
 
-• Ẩn/hiện thanh bên (Sidebar Toggle): Ẩn hoặc hiện thanh bên của GitHub chỉ với một cú nhấp hoặc phím tắt Alt+M. Tạo thêm không gian theo chiều ngang khi bạn muốn tập trung vào nội dung chính.
+• Ẩn/hiện thanh bên (Sidebar Toggle): Ẩn hoặc hiện thanh bên của GitHub chỉ với một cú nhấp hoặc phím tắt Alt+M. Có thêm chỗ cho nội dung chính khi bạn cần tập trung.
 
-• Lịch sử chỉnh sửa (Edit History): So sánh rõ nội dung trước và sau mỗi lần sửa bình luận hoặc phần mô tả. Nhấp "Split View" trong hộp thoại lịch sử chỉnh sửa để xem phần thay đổi được tô sáng theo từng từ. Bạn có thể chọn chế độ chia đôi (`split`), hợp nhất (`unified`) hoặc xem trước Markdown đã định dạng (`preview`).
+• Lịch sử chỉnh sửa (Edit History): Xem rõ những gì đã thay đổi sau mỗi lần sửa bình luận hoặc phần mô tả. Nhấp "Split View" trong hộp thoại lịch sử chỉnh sửa để so sánh, từng từ thay đổi đều được tô sáng. Có ba chế độ xem: chia đôi (Split), gộp chung (Unified) và xem trước Markdown (Preview).
 
-Bạn có thể bật hoặc tắt riêng từng tính năng trong cửa sổ tiện ích. Mọi tùy chọn sẽ được đồng bộ giữa các thiết bị qua cơ chế đồng bộ của trình duyệt.
+Bạn có thể bật hoặc tắt riêng từng tính năng trong cửa sổ tiện ích. Cài đặt của bạn được đồng bộ giữa các thiết bị qua tính năng đồng bộ của trình duyệt.
 
-Nhẹ, mã nguồn mở và dùng Manifest V3. Không thu thập dữ liệu, không theo dõi — chỉ giúp GitHub dễ dùng hơn.
+Gọn nhẹ, mã nguồn mở, xây dựng trên Manifest V3. Không thu thập dữ liệu, không theo dõi - chỉ đơn giản là giúp bạn dùng GitHub thoải mái hơn.
 
 ### Japanese (ja)
 
