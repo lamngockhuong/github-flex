@@ -673,7 +673,7 @@ z-index: 9999;  /* Top-most (if needed) */
 **Current Usage:**
 - Table fullscreen: `z-index: 100002`
 - GIF picker modal: `z-index: 9999`
-- Image lightbox: `z-index: 100002`
+- Image lightbox: `z-index: 100003` (opens from inside the fullscreen table, so it must stay above it)
 
 ### Transitions
 

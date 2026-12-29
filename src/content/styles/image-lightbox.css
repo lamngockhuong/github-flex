@@ -15,7 +15,7 @@
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 100002;
+  z-index: 100003; /* above the fullscreen table it can be opened from */
 }
 
 #ghflex-lightbox.active {

@@ -136,6 +136,10 @@ export const imageLightbox = {
       if (!this.lightbox?.classList.contains("active")) return;
       switch (e.key) {
         case "Escape":
+          // The lightbox is the topmost overlay: Esc must not reach whatever
+          // is open underneath it (fullscreen table, dialog).
+          e.preventDefault();
+          e.stopPropagation();
           this.closeLightbox();
           break;
         case "+":
@@ -150,7 +154,9 @@ export const imageLightbox = {
           break;
       }
     };
-    document.addEventListener("keydown", this.handleKeydown);
+    // Capture phase, so it runs before the bubble-phase Esc handlers of other
+    // overlays no matter which feature was enabled first.
+    document.addEventListener("keydown", this.handleKeydown, true);
 
     // Mouse wheel zoom
     this.handleWheel = (e) => {
@@ -226,7 +232,11 @@ export const imageLightbox = {
   closeLightbox() {
     if (!this.lightbox) return;
     this.lightbox.classList.remove("active");
-    document.body.style.overflow = "";
+    // A fullscreen table underneath still needs the page scroll locked
+    const tableOpen = document.querySelector(
+      ".ghflex-table-fullscreen-overlay",
+    );
+    document.body.style.overflow = tableOpen ? "hidden" : "";
     if (this.lightbox.parentNode !== document.body) {
       document.body.appendChild(this.lightbox);
     }
@@ -313,7 +323,7 @@ export const imageLightbox = {
 
   removeLightbox() {
     if (this.handleKeydown) {
-      document.removeEventListener("keydown", this.handleKeydown);
+      document.removeEventListener("keydown", this.handleKeydown, true);
     }
     if (this.onMouseMove) {
       document.removeEventListener("mousemove", this.onMouseMove);
