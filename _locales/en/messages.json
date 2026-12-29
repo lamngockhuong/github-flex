@@ -18,5 +18,10 @@
   "sidebarToggle": { "message": "Sidebar Toggle" },
   "sidebarToggleDesc": { "message": "Hide/show sidebar (Alt+M)" },
   "editHistory": { "message": "Edit History" },
-  "editHistoryDesc": { "message": "Enhanced diff viewer for edits" }
+  "editHistoryDesc": { "message": "Enhanced diff viewer for edits" },
+  "promoLabel": { "message": "More from the author" },
+  "promoDismiss": { "message": "Don't show again" },
+  "promoTermoteDesc": { "message": "Remote control CLI tools from mobile/desktop via PWA" },
+  "promoTabrestDesc": { "message": "Automatically unloads inactive tabs to free memory" },
+  "promoSpecpinDesc": { "message": "Pin living business specs onto your running web UI" }
 }

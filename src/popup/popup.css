@@ -72,7 +72,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  padding: 12px;
+  padding: 8px 12px; /* browsers cap popups at 600px tall */
   border-radius: 10px;
   transition: background 0.15s ease;
 }
@@ -136,6 +136,64 @@ h1 {
 }
 
 .setting input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+/* Author's other products */
+.promo {
+  padding: 8px 16px 10px 28px;
+  border-top: 1px solid var(--border-color);
+}
+
+.promo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.promo-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.promo-dismiss {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.promo-dismiss:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+.promo-link {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.promo-name {
+  margin-right: 4px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.promo-link:hover .promo-name {
+  text-decoration: underline;
+}
+
+.promo-dismiss:focus-visible,
+.promo-link:focus-visible {
   outline: 2px solid var(--primary-light);
   outline-offset: 2px;
 }

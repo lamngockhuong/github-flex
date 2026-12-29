@@ -33,6 +33,8 @@ Features:
 
 All features can be individually enabled or disabled from the popup settings. Your preferences sync across devices via browser sync.
 
+The popup also shows a small card for one of the author's other projects. Close it once and it never comes back.
+
 Lightweight, open-source, and built with Manifest V3. No data collection, no tracking - just a better GitHub experience.
 
 ### Vietnamese (vi)
@@ -55,6 +57,8 @@ Tính năng:
 
 Bạn có thể bật hoặc tắt riêng từng tính năng trong cửa sổ tiện ích. Cài đặt của bạn được đồng bộ giữa các thiết bị qua tính năng đồng bộ của trình duyệt.
 
+Trong cửa sổ tiện ích có một thẻ nhỏ giới thiệu dự án khác của tác giả. Nếu không muốn thấy nữa, bạn chỉ cần đóng thẻ một lần.
+
 Gọn nhẹ, mã nguồn mở, xây dựng trên Manifest V3. Không thu thập dữ liệu, không theo dõi - chỉ đơn giản là giúp bạn dùng GitHub thoải mái hơn.
 
 ### Japanese (ja)
@@ -76,6 +80,8 @@ GitHub Flexは、日々のワークフローをよりスムーズで効率的に
 • 編集履歴 (Edit History): コメントや説明文の編集履歴を強化された差分ビューアで表示。編集履歴ダイアログで「Split View」をクリックすると、分割・統合・Markdownプレビューモードで単語レベルのハイライト付き比較ができます。
 
 すべての機能はポップアップ設定から個別に有効/無効にできます。設定はブラウザ同期を通じてデバイス間で同期されます。
+
+ポップアップには、作者の他のプロジェクトを紹介する小さなカードが表示されます。一度閉じると、以後は表示されません。
 
 軽量、オープンソース、Manifest V3で構築。データ収集なし、トラッキングなし - より良いGitHub体験を。
 

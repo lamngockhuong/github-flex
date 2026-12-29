@@ -6,6 +6,8 @@ export const SETTINGS_DEFAULTS = {
   gifPicker: true,
   sidebarToggle: true,
   editHistory: true,
+  // Popup card for the author's other products; false once dismissed
+  showPromo: true,
 };
 
 // Chrome storage keys
