@@ -41,8 +41,14 @@ function initPromo(settings) {
   dismiss.title = dismissLabel;
   dismiss.setAttribute("aria-label", dismissLabel);
   dismiss.addEventListener("click", async () => {
-    card.hidden = true;
-    await saveSetting("showPromo", false);
+    // Hide only once saved: a failed save would bring the card back next time,
+    // so keep it visible for the user to retry.
+    try {
+      await saveSetting("showPromo", false);
+      card.hidden = true;
+    } catch (error) {
+      console.error("[GitHub Flex] Failed to dismiss promo:", error);
+    }
   });
 
   card.hidden = false;
