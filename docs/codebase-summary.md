@@ -531,7 +531,7 @@ pnpm test:coverage     # Generate coverage report
 
 ### Linting
 
-- **Tool:** Biome 2.4.10
+- **Tool:** Biome 2.6.12
 - **Config:** `biome.json`
 - **Rules:** Default Biome rules
 - **Commands:**
@@ -680,7 +680,7 @@ pnpm dev         # Watch mode (auto-rebuild)
 
 ```json
 {
-  "@biomejs/biome": "2.4.10", // Linter + formatter
+  "@biomejs/biome": "2.6.12", // Linter + formatter
   "@vitest/coverage-v8": "^4.1.3", // Test coverage
   "esbuild": "0.28.0", // Bundler
   "vitest": "^4.1.3" // Test runner
