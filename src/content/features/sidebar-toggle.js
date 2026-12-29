@@ -8,9 +8,11 @@ const TOGGLE_ID = "ghflex-sidebar-toggle";
 const HIDDEN_CLASS = "ghflex-sidebar-hidden";
 const STYLE_ID = "ghflex-sidebar-toggle-styles";
 
+const PANE_SELECTOR = '[class*="prc-PageLayout-PaneWrapper"]';
+
 // Sidebar selectors for different GitHub layouts
 const SIDEBAR_SELECTORS = [
-  '[class*="prc-PageLayout-PaneWrapper"]', // PageLayout (React)
+  PANE_SELECTOR, // PageLayout (React)
   '[data-testid="issue-viewer-metadata-container"]', // New UI
   ".Layout-sidebar", // Old UI
   "#partial-discussion-sidebar", // Discussion
@@ -34,26 +36,33 @@ class SidebarToggle {
   }
 
   /**
+   * Check if an element is something other than a metadata sidebar
+   */
+  isExcluded(element, selector) {
+    // Left-positioned sidebars are navigation, not metadata - hiding them breaks page navigation
+    if (selector === ".Layout-sidebar") {
+      return !!element
+        .closest(".Layout")
+        ?.classList.contains("Layout--sidebarPosition-start");
+    }
+    if (selector === PANE_SELECTOR) {
+      return (
+        // Left panes hold the file tree (code view, commit, PR files), which has its own GitHub toggle
+        element.dataset.position === "start" ||
+        // PR diff pages use PaneWrapper for split diff view - hiding it breaks layout
+        element.className.includes("DiffComparisonViewer")
+      );
+    }
+    return false;
+  }
+
+  /**
    * Find sidebar element on current page
    */
   findSidebar() {
     for (const selector of SIDEBAR_SELECTORS) {
-      const element = document.querySelector(selector);
-      if (element) {
-        // Left-positioned sidebars are navigation, not metadata - hiding them breaks page navigation
-        if (selector === ".Layout-sidebar") {
-          const parent = element.closest(".Layout");
-          if (parent?.classList.contains("Layout--sidebarPosition-start")) {
-            continue;
-          }
-        }
-        // PR diff pages use PaneWrapper for split diff view, not metadata - hiding it breaks layout
-        if (selector === SIDEBAR_SELECTORS[0]) {
-          if (element.className.includes("DiffComparisonViewer")) {
-            continue;
-          }
-        }
-        return element;
+      for (const element of document.querySelectorAll(selector)) {
+        if (!this.isExcluded(element, selector)) return element;
       }
     }
     return null;
@@ -158,20 +167,14 @@ class SidebarToggle {
       // Debounce rapid mutations
       clearTimeout(this.observerDebounceId);
       this.observerDebounceId = setTimeout(() => {
-        // Check if sidebar still exists
-        if (this.sidebar && !document.body.contains(this.sidebar)) {
-          this.sidebar = null;
+        // Check if sidebar appeared, disappeared, or was replaced
+        if (this.findSidebar() !== this.sidebar) {
           this.init();
           return;
         }
         // Check if toggle button still exists
         if (this.toggleButton && !document.body.contains(this.toggleButton)) {
           this.toggleButton = null;
-          this.init();
-          return;
-        }
-        // Check if sidebar appeared (wasn't found before but now exists)
-        if (!this.sidebar && this.findSidebar()) {
           this.init();
         }
       }, 100);
@@ -187,8 +190,12 @@ class SidebarToggle {
    * Initialize zen mode on current page
    */
   init() {
-    // Find sidebar
+    // Find sidebar, and clean up the previous one in case GitHub reused its element
+    const previous = this.sidebar;
     this.sidebar = this.findSidebar();
+    if (previous !== this.sidebar) {
+      previous?.classList.remove(HIDDEN_CLASS, "ghflex-sidebar-ready");
+    }
 
     // Only proceed if sidebar exists
     if (!this.sidebar) {
