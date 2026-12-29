@@ -1,10 +1,13 @@
 import { setTrustedHTML } from "../../shared/dom.js";
 import { ICONS } from "../../shared/icons.js";
 import {
+  buildAnnotatedTexts,
   buildSideBySide,
   buildUnified,
   computeStats,
   computeWordDiff,
+  MARK_END,
+  MARK_START,
 } from "./edit-history-diff.js";
 import { renderMarkdown } from "./edit-history-markdown.js";
 import { trapModal } from "./edit-history-modal.js";
@@ -241,25 +244,6 @@ function renderUnified(body, parts) {
   renderSegments(content, segments);
   container.appendChild(content);
   body.appendChild(container);
-}
-
-const MARK_START = "\x01";
-const MARK_END = "\x02";
-
-function buildAnnotatedTexts(parts) {
-  let oldText = "";
-  let newText = "";
-  for (const part of parts) {
-    if (part.added) {
-      newText += MARK_START + part.value + MARK_END;
-    } else if (part.removed) {
-      oldText += MARK_START + part.value + MARK_END;
-    } else {
-      oldText += part.value;
-      newText += part.value;
-    }
-  }
-  return { oldText, newText };
 }
 
 function highlightMarkers(container, className) {
