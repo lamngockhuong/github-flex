@@ -49,7 +49,7 @@
   <a href="https://launch.j2team.dev/products/github-flex-enhance-your-github-experience?utm_source=badge-launched&utm_medium=badge&utm_campaign=badge-github-flex-enhance-your-github-experience" target="_blank"><img src="https://launch.j2team.dev/badge/github-flex-enhance-your-github-experience/light" alt="GitHub Flex trên J2TEAM Launch" style="width: 180px; height: 45px;" width="180" height="45" /></a>
 </p>
 
-Tiện ích cho Chrome và Firefox, giúp giao diện GitHub rộng rãi, tiện dụng hơn.
+Tiện ích cho Chrome và Firefox, giúp bạn dùng GitHub thoải mái và hiệu quả hơn.
 
 <p align="center">
   <img src="assets/promo-banner-1280x800.svg" alt="GitHub Flex" width="640" />
@@ -57,12 +57,12 @@ Tiện ích cho Chrome và Firefox, giúp giao diện GitHub rộng rãi, tiện
 
 ## Tính năng
 
-- **Bố cục rộng** - Mở rộng GitHub ra toàn bộ chiều ngang màn hình
-- **Mở rộng bảng** - Xem bảng toàn màn hình và ghi nhớ trạng thái
-- **Xem ảnh toàn màn hình** - Nhấp vào ảnh để xem trên lớp phủ toàn màn hình và phóng to khi cần
-- **Chèn GIF** - Chèn GIF vào bình luận và issue trên GitHub
-- **Ẩn/hiện thanh bên** - Ẩn/hiện thanh bên bằng nút hoặc phím tắt `Alt+M`
-- **Lịch sử chỉnh sửa** - So sánh các lần sửa bình luận ở chế độ `split`, `unified` hoặc `preview`
+- **Bố cục rộng** - Hiển thị GitHub tràn hết chiều ngang màn hình
+- **Mở rộng bảng** - Mở rộng bảng, xem toàn màn hình và tự ghi nhớ trạng thái
+- **Xem ảnh toàn màn hình** - Nhấp vào ảnh để xem toàn màn hình, phóng to khi cần
+- **Chèn GIF** - Chèn GIF vào bình luận và issue
+- **Ẩn/hiện thanh bên** - Bấm nút hoặc nhấn `Alt+M` để ẩn hay hiện thanh bên
+- **Lịch sử chỉnh sửa** - So sánh các lần sửa bình luận ở chế độ Split, Unified hoặc Preview
 
 <p align="center">
   <img src="assets/promo-02-wide-layout-1280x800.svg" alt="Bố cục rộng" width="400" />
@@ -110,19 +110,19 @@ Sau đó nạp tiện ích vào trình duyệt:
 ## Phát triển
 
 ```bash
-pnpm dev              # Build cho cả hai trình duyệt và theo dõi thay đổi
-pnpm build            # Tạo bản production cho cả hai trình duyệt
-pnpm build:chrome     # Tạo bản build cho Chrome
-pnpm build:firefox    # Tạo bản build cho Firefox
-pnpm lint             # Kiểm tra quy tắc mã nguồn
+pnpm dev              # Build cho cả hai trình duyệt, tự build lại khi mã nguồn thay đổi
+pnpm build            # Build bản production cho cả hai trình duyệt
+pnpm build:chrome     # Chỉ build cho Chrome
+pnpm build:firefox    # Chỉ build cho Firefox
+pnpm lint             # Kiểm tra code style
 pnpm lint:fix         # Tự động sửa lỗi
-pnpm lint:firefox     # Kiểm tra bản Firefox bằng web-ext
+pnpm lint:firefox     # Kiểm tra bản build Firefox bằng web-ext
 pnpm test             # Chạy bộ test
 ```
 
 ### Phát hành lên Firefox Add-ons
 
-Khi gửi phiên bản mới lên [Firefox Add-ons](https://addons.mozilla.org/), Mozilla yêu cầu bạn tải mã nguồn lên vì dự án dùng `esbuild` để đóng gói. Tạo file zip chứa mã nguồn bằng lệnh:
+Khi gửi phiên bản mới lên [Firefox Add-ons](https://addons.mozilla.org/), bạn phải nộp kèm mã nguồn theo yêu cầu của Mozilla, vì dự án được đóng gói bằng esbuild. Tạo tệp zip chứa mã nguồn bằng lệnh:
 
 ```bash
 zip -r github-flex-source.zip src/ scripts/ package.json pnpm-lock.yaml biome.json README.md LICENSE manifest.json
@@ -134,12 +134,12 @@ zip -r github-flex-source.zip src/ scripts/ package.json pnpm-lock.yaml biome.js
 - Tiếng Việt
 - 日本語 (Tiếng Nhật)
 
-Tiện ích tự động dùng ngôn ngữ của trình duyệt nếu ngôn ngữ đó được hỗ trợ.
+Tiện ích tự động hiển thị theo ngôn ngữ của trình duyệt nếu ngôn ngữ đó được hỗ trợ.
 
 ## Công nghệ
 
 - Manifest V3 (Chrome 88+, Firefox 142+)
-- webextension-polyfill (giúp API tương thích giữa các trình duyệt)
+- webextension-polyfill (dùng chung một API cho mọi trình duyệt)
 - Vanilla JavaScript (ES Modules)
 - esbuild (đóng gói mã nguồn)
 - Biome (kiểm tra và định dạng mã nguồn)
@@ -147,17 +147,21 @@ Tiện ích tự động dùng ngôn ngữ của trình duyệt nếu ngôn ng�
 
 ## Tài trợ
 
-Nếu thấy tiện ích hữu ích, bạn có thể ủng hộ để dự án tiếp tục phát triển:
+Nếu GitHub Flex giúp ích cho bạn, hãy ủng hộ để dự án tiếp tục phát triển:
 
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-Hỗ_trợ-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/lamngockhuong)
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-Hỗ_trợ-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/lamngockhuong)
-[![MoMo](https://img.shields.io/badge/MoMo-Hỗ_trợ-ae2070)](https://me.momo.vn/khuong)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-Ủng_hộ-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/lamngockhuong)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-Ủng_hộ-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/lamngockhuong)
+[![MoMo](https://img.shields.io/badge/MoMo-Ủng_hộ-ae2070)](https://me.momo.vn/khuong)
+
+## Ghi nhận
+
+- Tính năng tìm GIF sử dụng [github-gifs](https://github.com/aldilaff/github-gifs) của [@aldilaff](https://github.com/aldilaff), một Cloudflare Worker làm proxy cho Giphy API. Cảm ơn tác giả đã chia sẻ công khai dự án này.
 
 ## Dự án khác
 
-- [Termote](https://github.com/lamngockhuong/termote) - Điều khiển CLI từ xa (Claude Code, GitHub Copilot hoặc bất kỳ terminal nào) bằng điện thoại hoặc máy tính qua PWA
-- [TabRest](https://github.com/lamngockhuong/tabrest) - Tiện ích Chrome tự động gỡ các tab không hoạt động khỏi bộ nhớ
-- [Specpin](https://github.com/lamngockhuong/specpin) - Ghim các đặc tả nghiệp vụ luôn được cập nhật vào giao diện web đang chạy. Tích hợp chặt với Git, ưu tiên dữ liệu cục bộ và không phụ thuộc framework
+- [Termote](https://github.com/lamngockhuong/termote) - Điều khiển từ xa các công cụ dòng lệnh (Claude Code, GitHub Copilot hoặc bất kỳ terminal nào) trên điện thoại hay máy tính qua PWA
+- [TabRest](https://github.com/lamngockhuong/tabrest) - Tiện ích Chrome tự động tạm ngưng các tab không dùng đến để giải phóng bộ nhớ
+- [Specpin](https://github.com/lamngockhuong/specpin) - Ghim đặc tả nghiệp vụ luôn cập nhật lên từng phần tử của giao diện web đang chạy. Quản lý bằng Git, ưu tiên lưu dữ liệu cục bộ, dùng được với mọi framework
 
 ## Giấy phép
 
