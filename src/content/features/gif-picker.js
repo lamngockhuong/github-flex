@@ -541,9 +541,13 @@ function initGifButtons() {
   textareas.forEach(addGifButtonToToolbar);
 }
 
-// Watch for new textareas (SPA navigation)
+// Watch for new textareas (SPA navigation) and re-created toolbars.
+// GitHub's React editor removes the toolbar in Preview and adds a new one in
+// Write while the textarea stays in place, so a toolbar can arrive on its own.
 function startObserver() {
   observer = new MutationObserver((mutations) => {
+    let toolbarAdded = false;
+
     mutations.forEach((mutation) => {
       mutation.addedNodes.forEach((node) => {
         if (node.nodeType !== Node.ELEMENT_NODE) return;
@@ -556,8 +560,16 @@ function startObserver() {
         // Check descendants
         const textareas = node.querySelectorAll?.(TEXTAREA_SELECTORS);
         textareas?.forEach(addGifButtonToToolbar);
+
+        toolbarAdded ||=
+          node.matches(TOOLBAR_SELECTOR) ||
+          node.querySelector(TOOLBAR_SELECTOR) !== null;
       });
     });
+
+    // Scan once per batch: long pages add many toolbars (e.g. reactions).
+    // The GIF button is not a toolbar, so inserting it does not trigger a rescan.
+    if (toolbarAdded) initGifButtons();
   });
 
   observer.observe(document.body, {
