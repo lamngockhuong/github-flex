@@ -479,12 +479,22 @@ function handleEscapeKey(e) {
   }
 }
 
+// Return the first usable toolbar inside root.
+// GitHub's React editor renders a <markdown-toolbar style="display: none"> before
+// the real toolbar. Check the toolbar's own display, not its size: toolbars in
+// collapsed forms have no size yet but are valid targets.
+function queryToolbar(root) {
+  return Array.from(root.querySelectorAll(TOOLBAR_SELECTOR)).find(
+    (toolbar) => getComputedStyle(toolbar).display !== "none",
+  );
+}
+
 // Find the toolbar associated with a textarea
 function findToolbar(textarea) {
   // Try form ancestor first (PRs, discussions)
   const form = textarea.closest("form");
   if (form) {
-    const toolbar = form.querySelector(TOOLBAR_SELECTOR);
+    const toolbar = queryToolbar(form);
     if (toolbar) return toolbar;
   }
 
@@ -495,14 +505,14 @@ function findToolbar(textarea) {
     textarea.closest('[class*="markdown-editor"]') ||
     textarea.closest('[data-testid="markdown-editor"]');
   if (container) {
-    const toolbar = container.querySelector(TOOLBAR_SELECTOR);
+    const toolbar = queryToolbar(container);
     if (toolbar) return toolbar;
   }
 
   // Fallback: walk up to find nearest toolbar
   let el = textarea.parentElement;
   for (let i = 0; i < 8 && el; i++) {
-    const toolbar = el.querySelector(TOOLBAR_SELECTOR);
+    const toolbar = queryToolbar(el);
     if (toolbar) return toolbar;
     el = el.parentElement;
   }
