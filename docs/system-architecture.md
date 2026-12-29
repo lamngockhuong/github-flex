@@ -2,11 +2,11 @@
 
 ## High-Level Overview
 
-GitHub Flex is a cross-browser Manifest V3 extension (Chrome 88+, Firefox 112+) that enhances GitHub's interface through DOM manipulation and CSS injection. No backend services, no GitHub API integration-pure client-side enhancement. Uses webextension-polyfill to abstract browser-specific APIs (chrome._vs browser._).
+GitHub Flex is a cross-browser Manifest V3 extension (Chrome 88+, Firefox 142+) that enhances GitHub's interface through DOM manipulation and CSS injection. No backend services, no GitHub API integration-pure client-side enhancement. Uses webextension-polyfill to abstract browser-specific APIs (chrome._vs browser._).
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│       Chrome Browser (88+) / Firefox Browser (112+)          │
+│       Chrome Browser (88+) / Firefox Browser (142+)          │
 │                                                              │
 │  ┌────────────────────────────────────────────────────────┐  │
 │  │              github.com (SPA)                          │  │
@@ -1043,7 +1043,7 @@ Source Files (src/)
         │   ├─► Bundle: src/popup/popup.js → dist/chrome/popup/popup.js
         │   └─► Manifest: background.service_worker
         │
-        └─► Firefox build (target: firefox112)
+        └─► Firefox build (target: firefox140)
             ├─► Bundle: src/content/main.js → dist/firefox/content/main.js
             ├─► Bundle: src/popup/popup.js → dist/firefox/popup/popup.js
             └─► Manifest: background.scripts (array) + browser_specific_settings
@@ -1058,7 +1058,7 @@ Static Files (copy to both dist/chrome/ and dist/firefox/)
         ↓
 Manifest Processing (browser-specific)
         ├─► Chrome: Read manifest.json → Modify for Chrome 88+ → Write dist/chrome/manifest.json
-        └─► Firefox: Read manifest.json → Modify for Firefox 112+ + gecko settings → Write dist/firefox/manifest.json
+        └─► Firefox: Read manifest.json → Modify for Firefox 142+ + gecko settings → Write dist/firefox/manifest.json
         ↓
     dist/chrome/ and dist/firefox/ (ready to load in respective browsers)
 ```

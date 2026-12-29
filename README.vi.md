@@ -138,7 +138,7 @@ Tiện ích tự động dùng ngôn ngữ của trình duyệt nếu ngôn ng�
 
 ## Công nghệ
 
-- Manifest V3 (Chrome 88+, Firefox 112+)
+- Manifest V3 (Chrome 88+, Firefox 142+)
 - webextension-polyfill (giúp API tương thích giữa các trình duyệt)
 - Vanilla JavaScript (ES Modules)
 - esbuild (đóng gói mã nguồn)

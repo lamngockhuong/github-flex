@@ -138,7 +138,7 @@ The extension automatically displays in the browser's language if supported.
 
 ## Tech Stack
 
-- Manifest V3 (Chrome 88+, Firefox 112+)
+- Manifest V3 (Chrome 88+, Firefox 142+)
 - webextension-polyfill (cross-browser API compatibility)
 - Vanilla JavaScript (ES Modules)
 - esbuild (bundler)
