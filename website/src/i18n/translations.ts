@@ -62,7 +62,7 @@ export const translations = {
       items: [
         { question: 'Does it work on all GitHub pages?', answer: 'Yes! GitHub Flex works on all GitHub pages including repositories, issues, pull requests, and profiles.' },
         { question: 'Can I disable specific features?', answer: 'Absolutely. Click the extension icon to open the popup and toggle any feature on or off.' },
-        { question: 'Is my data safe?', answer: 'Yes. GitHub Flex stores settings locally and never collects or transmits any personal data.' },
+        { question: 'Is my data safe?', answer: 'Yes. Your settings are stored in your browser. GitHub Flex never collects or transmits any personal data.' },
         { question: 'Which browsers are supported?', answer: 'All Chromium-based browsers (Chrome, Edge, Brave, Opera, Vivaldi, Arc) and Firefox are supported.' },
         { question: 'Is it open source?', answer: 'Yes! GitHub Flex is fully open source under the MIT License. View the code on GitHub.' },
       ],
@@ -238,7 +238,7 @@ export const translations = {
       items: [
         { question: 'すべてのGitHubページで動作しますか？', answer: 'はい！GitHub Flexはリポジトリ、issues、プルリクエスト、プロフィールを含むすべてのGitHubページで動作します。' },
         { question: '特定の機能を無効にできますか？', answer: 'もちろんです。拡張機能アイコンをクリックしてポップアップを開き、任意の機能をオン/オフできます。' },
-        { question: 'データは安全ですか？', answer: 'はい。GitHub Flexは設定をローカルに保存し、個人データを収集・送信することはありません。' },
+        { question: 'データは安全ですか？', answer: 'はい。設定はお使いのブラウザに保存されます。GitHub Flexが個人データを収集・送信することはありません。' },
         { question: 'どのブラウザがサポートされていますか？', answer: 'すべてのChromiumベースのブラウザ（Chrome、Edge、Brave、Opera、Vivaldi、Arc）とFirefoxがサポートされています。' },
         { question: 'オープンソースですか？', answer: 'はい！GitHub FlexはMITライセンスの完全なオープンソースです。GitHubでコードをご覧ください。' },
       ],
