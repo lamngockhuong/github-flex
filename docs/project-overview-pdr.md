@@ -250,7 +250,7 @@ Enhance GitHub's web interface with productivity features while maintaining nati
 ### Build-time
 
 - esbuild 0.28.0 (bundler)
-- @biomejs/biome 2.5.15 (linter/formatter)
+- @biomejs/biome 2.6.12 (linter/formatter)
 - vitest 5.0.5 + @vitest/coverage-v8 (testing)
 
 ### Runtime
