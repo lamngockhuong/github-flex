@@ -159,9 +159,9 @@ Nếu GitHub Flex giúp ích cho bạn, hãy ủng hộ để dự án tiếp t�
 
 ## Dự án khác
 
-- [Termote](https://github.com/lamngockhuong/termote) - Điều khiển từ xa các công cụ dòng lệnh (Claude Code, GitHub Copilot hoặc bất kỳ terminal nào) trên điện thoại hay máy tính qua PWA
-- [TabRest](https://github.com/lamngockhuong/tabrest) - Tiện ích Chrome tự động tạm ngưng các tab không dùng đến để giải phóng bộ nhớ
-- [Specpin](https://github.com/lamngockhuong/specpin) - Ghim đặc tả nghiệp vụ luôn cập nhật lên từng phần tử của giao diện web đang chạy. Quản lý bằng Git, ưu tiên lưu dữ liệu cục bộ, dùng được với mọi framework
+- [Termote](https://github.com/lamngockhuong/termote) - Điều khiển công cụ dòng lệnh (Claude Code, GitHub Copilot hoặc bất kỳ terminal nào) từ xa bằng điện thoại hoặc máy tính, qua PWA
+- [TabRest](https://github.com/lamngockhuong/tabrest) - Tiện ích Chrome tự tạm ngưng các tab lâu không dùng để đỡ tốn bộ nhớ
+- [Specpin](https://github.com/lamngockhuong/specpin) - Ghim đặc tả nghiệp vụ ngay trên từng phần tử của giao diện web đang chạy. Quản lý bằng Git, ưu tiên lưu dữ liệu trên máy, dùng được với mọi framework
 
 ## Giấy phép
 

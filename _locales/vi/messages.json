@@ -18,5 +18,10 @@
   "sidebarToggle": { "message": "Ẩn/hiện thanh bên" },
   "sidebarToggleDesc": { "message": "Nhấn Alt+M để ẩn hoặc hiện thanh bên" },
   "editHistory": { "message": "Lịch sử chỉnh sửa" },
-  "editHistoryDesc": { "message": "So sánh nội dung trước và sau mỗi lần chỉnh sửa" }
+  "editHistoryDesc": { "message": "So sánh nội dung trước và sau mỗi lần chỉnh sửa" },
+  "promoLabel": { "message": "Cùng tác giả" },
+  "promoDismiss": { "message": "Không hiện nữa" },
+  "promoTermoteDesc": { "message": "Điều khiển công cụ dòng lệnh từ xa bằng điện thoại hoặc máy tính" },
+  "promoTabrestDesc": { "message": "Tự tạm ngưng các tab lâu không dùng để đỡ tốn bộ nhớ" },
+  "promoSpecpinDesc": { "message": "Ghim đặc tả nghiệp vụ ngay trên giao diện web đang chạy" }
 }

@@ -50,7 +50,8 @@ github-flex/
 │   ├── popup/
 │   │   ├── popup.html                 # Settings UI
 │   │   ├── popup.css                  # Popup styles
-│   │   └── popup.js                   # Toggle handlers (48 LOC)
+│   │   ├── popup.js                   # Toggle handlers, promo card
+│   │   └── promo.js                   # Author's other products, random pick
 │   └── shared/
 │       ├── constants.js               # Settings defaults, keys, external links (66 LOC)
 │       ├── storage.js                 # chrome.storage wrapper (33 LOC)
@@ -124,6 +125,7 @@ github-flex/
 
 - **When:** User clicks extension icon
 - **What:** Loads current settings, binds checkbox toggles (6 features), saves to chrome.storage.sync
+- **Promo card:** Shows one random product from the bundled list in `src/popup/promo.js` (Chrome-only products are skipped on Firefox). No network request. Dismissing it saves `showPromo: false`
 - **Flow:**
 
   ```
@@ -269,6 +271,7 @@ SETTINGS_DEFAULTS = {
   gifPicker: true,
   sidebarToggle: true,
   editHistory: true,
+  showPromo: true, // popup promo card, false once dismissed
 };
 
 STORAGE_KEYS = { SETTINGS: "settings" };

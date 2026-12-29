@@ -177,9 +177,9 @@ export const translations = {
         firefoxAddons: 'Firefox Add-ons',
       },
       otherProjects: {
-        termote: 'Điều khiển từ xa các công cụ dòng lệnh trên điện thoại hay máy tính qua PWA',
-        tabrest: 'Tự động tạm ngưng các tab không dùng đến để giải phóng bộ nhớ',
-        specpin: 'Ghim đặc tả nghiệp vụ luôn cập nhật lên giao diện web đang chạy',
+        termote: 'Điều khiển công cụ dòng lệnh từ xa bằng điện thoại hoặc máy tính',
+        tabrest: 'Tự tạm ngưng các tab lâu không dùng để đỡ tốn bộ nhớ',
+        specpin: 'Ghim đặc tả nghiệp vụ ngay trên giao diện web đang chạy',
       },
       copyright: '© 2026 GitHub Flex. Mã nguồn mở theo giấy phép MIT.',
       builtBy: 'Phát triển bởi',

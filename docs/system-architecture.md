@@ -89,7 +89,7 @@ src/content/main.js (70 LOC)
 ```
 src/popup/popup.{html,css,js} (43 LOC JS)
 ├── Trigger: User clicks extension icon
-├── UI: 6 checkboxes (one per feature)
+├── UI: 6 checkboxes (one per feature), dismissible promo card (promo.js)
 ├── Flow:
 │   ├── Load current settings on open
 │   ├── Bind checkbox change handlers

@@ -18,5 +18,10 @@
   "sidebarToggle": { "message": "サイドバー切替" },
   "sidebarToggleDesc": { "message": "サイドバーの表示/非表示 (Alt+M)" },
   "editHistory": { "message": "編集履歴" },
-  "editHistoryDesc": { "message": "編集の差分ビューアーを強化" }
+  "editHistoryDesc": { "message": "編集の差分ビューアーを強化" },
+  "promoLabel": { "message": "作者の他のプロダクト" },
+  "promoDismiss": { "message": "今後表示しない" },
+  "promoTermoteDesc": { "message": "モバイル/デスクトップからPWAでCLIツールをリモート操作" },
+  "promoTabrestDesc": { "message": "非アクティブなタブを自動でアンロードしてメモリを解放" },
+  "promoSpecpinDesc": { "message": "稼働中のWeb UIに生きたビジネス仕様をピン留め" }
 }
