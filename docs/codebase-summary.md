@@ -229,7 +229,7 @@ export const featureName = {
 - **State:** `{ button: null, boundToggle: null }`
 - **Events:** Click (toggle), keydown (Alt+M)
 
-#### Edit History (`edit-history.js` + 4 submodules)
+#### Edit History (`edit-history.js` + 5 submodules)
 
 - **Pattern:** MutationObserver + dialog detection + overlay creation
 - **Mechanism:**
@@ -241,6 +241,7 @@ export const featureName = {
   6. Word-level diffing via `diff` library (computeWordDiff)
   7. Preview mode renders markdown with diff highlighting
 - **Submodules:**
+  - `edit-history-modal.js`: Keeps focus and Esc inside the overlay while GitHub's dialog stays open underneath
   - `edit-history-parser.js` (93 LOC): Finds dialog, extracts diff data and metadata (author, avatar, timestamp)
   - `edit-history-ui.js` (349 LOC): Overlay panel with header, toggle group, side-by-side/unified/preview views, synced scrolling, footer stats
   - `edit-history-diff.js` (42 LOC): Word-level diff computation, side-by-side/unified segment builders, stats (+/- word counts)

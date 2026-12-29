@@ -7,6 +7,7 @@ import {
   computeWordDiff,
 } from "./edit-history-diff.js";
 import { renderMarkdown } from "./edit-history-markdown.js";
+import { trapModal } from "./edit-history-modal.js";
 
 const OVERLAY_ID = "ghflex-edit-history";
 let overlay = null;
@@ -17,9 +18,11 @@ let state = {
   viewMode: "side",
   parts: null,
 };
-let keyHandler = null;
+let releaseModal = null;
+let returnFocusTo = null;
 
-export function createOverlay(oldText, newText, meta) {
+/** @param {HTMLElement} opener Gets the focus back when the overlay closes. */
+export function createOverlay(oldText, newText, meta, opener) {
   destroyOverlay();
   const parts = computeWordDiff(oldText, newText);
   state = { oldText, newText, meta, viewMode: "side", parts };
@@ -34,6 +37,10 @@ export function createOverlay(oldText, newText, meta) {
 
   const panel = document.createElement("div");
   panel.className = "ghflex-eh-panel";
+  panel.tabIndex = -1;
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-modal", "true");
+  panel.setAttribute("aria-label", "Edit History");
 
   panel.appendChild(buildHeader(meta));
   panel.appendChild(buildBody());
@@ -44,23 +51,20 @@ export function createOverlay(oldText, newText, meta) {
   document.body.appendChild(overlay);
   document.body.style.overflow = "hidden";
 
-  keyHandler = (e) => {
-    if (e.key === "Escape") destroyOverlay();
-  };
-  document.addEventListener("keydown", keyHandler);
-
   renderDiff();
+  returnFocusTo = opener;
+  releaseModal = trapModal(overlay, panel, destroyOverlay);
 }
 
 export function destroyOverlay() {
-  if (keyHandler) {
-    document.removeEventListener("keydown", keyHandler);
-    keyHandler = null;
-  }
+  releaseModal?.();
+  releaseModal = null;
   if (overlay) {
     overlay.remove();
     overlay = null;
     document.body.style.overflow = "";
+    returnFocusTo?.focus();
+    returnFocusTo = null;
   }
 }
 
@@ -221,6 +225,7 @@ function createDiffPane(className, label) {
   paneHeader.textContent = label;
   const content = document.createElement("div");
   content.className = "ghflex-eh-diff-content";
+  content.tabIndex = 0;
   pane.appendChild(paneHeader);
   pane.appendChild(content);
   return pane;
@@ -232,6 +237,7 @@ function renderUnified(body, parts) {
   container.className = "ghflex-eh-unified-container";
   const content = document.createElement("div");
   content.className = "ghflex-eh-diff-content";
+  content.tabIndex = 0;
   renderSegments(content, segments);
   container.appendChild(content);
   body.appendChild(container);
