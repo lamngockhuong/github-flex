@@ -11,6 +11,7 @@ import { createOverlay, destroyOverlay } from "./edit-history-ui.js";
 const STYLE_ID = STYLE_IDS.EDIT_HISTORY;
 const MAX_DIFF_SIZE = 100_000;
 const BUTTON_ID = "ghflex-eh-enhance-btn";
+const NOTICE_CLASS = "ghflex-eh-notice";
 const WIDE_CLASS = "ghflex-eh-wide-modal";
 
 export const editHistory = {
@@ -83,19 +84,33 @@ export const editHistory = {
     btn.className = "ghflex-eh-enhance-btn";
     btn.title = "Open enhanced diff viewer";
     btn.textContent = "Split View";
-    btn.addEventListener("click", () => this.openEnhancedView(dialog));
+    btn.addEventListener("click", () => this.openEnhancedView(dialog, btn));
     header.appendChild(btn);
   },
 
-  openEnhancedView(dialog) {
+  openEnhancedView(dialog, btn) {
     const diffData = parseDiff(dialog);
     if (!diffData) return;
 
     const totalSize = diffData.oldText.length + diffData.newText.length;
-    if (totalSize > MAX_DIFF_SIZE) return;
+    if (totalSize > MAX_DIFF_SIZE) {
+      this.showTooLargeNotice(dialog, totalSize);
+      return;
+    }
 
     const meta = parseMeta(dialog);
-    createOverlay(diffData.oldText, diffData.newText, meta);
+    createOverlay(diffData.oldText, diffData.newText, meta, btn);
+  },
+
+  showTooLargeNotice(dialog, totalSize) {
+    dialog.querySelector(`.${NOTICE_CLASS}`)?.remove();
+
+    const format = (n) => n.toLocaleString("en-US");
+    const notice = document.createElement("div");
+    notice.className = NOTICE_CLASS;
+    notice.setAttribute("role", "alert");
+    notice.textContent = `This edit is too large for Split View: the old and new texts total ${format(totalSize)} characters and the limit is ${format(MAX_DIFF_SIZE)}. You can still read GitHub's own diff below.`;
+    dialog.querySelector(SELECTORS.header)?.after(notice);
   },
 
   injectStyles() {

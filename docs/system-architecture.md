@@ -146,6 +146,7 @@ editHistory (internal dependency graph):
     ├─► edit-history-parser.js (DOM parsing)
     └─► edit-history-ui.js (overlay rendering)
           ├─► edit-history-diff.js (word-level diff)
+          ├─► edit-history-modal.js (focus trap, Esc routing)
           └─► edit-history-markdown.js (markdown renderer)
 
 (No horizontal dependencies between top-level features, except where an orchestrator explicitly composes a sibling — see table-expand → image-lightbox above)
@@ -604,12 +605,14 @@ openEnhancedView(dialog)
         │       └─► Returns { oldText, newText }
         ├─► parseMeta(dialog)
         │       └─► Extracts: avatarUrl, author, displayTime
-        ├─► Size check: oldText + newText ≤ 100KB
+        ├─► Size check: oldText + newText ≤ 100,000 characters
+        │       └─► Over the limit: notice in GitHub's dialog, no overlay
         └─► createOverlay(oldText, newText, meta)
                 ├─► computeWordDiff(oldText, newText) via `diff` library
                 ├─► Builds panel: header + body + footer
                 ├─► Header: title, author meta, view toggles, close button
                 ├─► Footer: word stats (+N −N words), Esc hint
+                ├─► trapModal(): moves focus into the panel
                 └─► Default view: "Split" (side-by-side)
         ↓
 View Mode: Split (side-by-side)
@@ -628,13 +631,16 @@ View Mode: Preview (rendered markdown)
         ├─► highlightMarkers() → wraps diff markers in styled spans
         └─► Side-by-side rendered markdown with diff highlights
         ↓
-User presses Esc or clicks backdrop
+User presses Esc, clicks the close button or the backdrop
         ↓
 destroyOverlay()
-        ├─► Removes keydown listener
+        ├─► Removes the window keydown and focus listeners
         ├─► Removes overlay from DOM
-        └─► Restores body overflow
+        ├─► Restores body overflow
+        └─► Returns focus to the "Split View" button
 ```
+
+**Esc and focus (`edit-history-modal.js`):** GitHub's dialog stays open underneath. It closes on Esc through a `document` listener, and its focus trap (a `focus` listener on `document`, capture phase) takes focus back from anything outside the dialog. The enhanced view catches both events on `window` in the capture phase, before they reach `document`. While the lightbox or a fullscreen table is open above it, it only calls `preventDefault()` on Esc: that layer closes itself and GitHub's dialog ignores the event.
 
 **Markdown Renderer (`edit-history-markdown.js`):**
 

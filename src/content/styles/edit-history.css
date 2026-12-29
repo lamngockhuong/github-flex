@@ -40,6 +40,18 @@ dialog[id^="edit-history-dialog"] .overflow-y-scroll {
   border-color: var(--button-primary-bgColor-hover, #1a7f37);
 }
 
+/* === TOO-LARGE NOTICE (inside GitHub's dialog) === */
+.ghflex-eh-notice {
+  margin: 8px 16px;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fgColor-default, #1f2328);
+  background: var(--bgColor-attention-muted, #fff8c5);
+  border: 1px solid var(--borderColor-attention-muted, #d4a72c66);
+  border-radius: 6px;
+}
+
 /* === OVERLAY & BACKDROP === */
 #ghflex-edit-history {
   position: fixed;
@@ -75,6 +87,11 @@ dialog[id^="edit-history-dialog"] .overflow-y-scroll {
     0 0 0 1px rgba(0, 0, 0, 0.05);
   overflow: hidden;
   animation: ghflex-eh-slide-in 0.25s ease;
+}
+
+/* Focused only from script or by clicking inside it, so it needs no ring */
+.ghflex-eh-panel:focus {
+  outline: none;
 }
 
 /* === HEADER === */
