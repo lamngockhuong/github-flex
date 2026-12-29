@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.0.17](https://github.com/lamngockhuong/github-flex/compare/v0.0.16...v0.0.17) (2026-12-29)
+
+
+### Features
+
+* **popup:** add dismissible card for the author's other projects ([#143](https://github.com/lamngockhuong/github-flex/issues/143)) ([9e53076](https://github.com/lamngockhuong/github-flex/commit/9e53076279f161377028a63f40b07ccf738f418d))
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([#91](https://github.com/lamngockhuong/github-flex/issues/91)) ([9fe469a](https://github.com/lamngockhuong/github-flex/commit/9fe469ac0ccc2ef7c21404971454df3f010f6678))
+* **deps:** update dependency diff to v10 ([#120](https://github.com/lamngockhuong/github-flex/issues/120)) ([76d7ce5](https://github.com/lamngockhuong/github-flex/commit/76d7ce551629d8ad212e0c992918e03ffacd7a10))
+* **edit-history:** keep GitHub's dialog open on Esc and explain oversized edits ([#136](https://github.com/lamngockhuong/github-flex/issues/136)) ([621cc40](https://github.com/lamngockhuong/github-flex/commit/621cc40b4bafa82f9784a35158ec61dcb2be7736)), refs [#128](https://github.com/lamngockhuong/github-flex/issues/128) [#129](https://github.com/lamngockhuong/github-flex/issues/129)
+* **gif-picker:** restore the button when GitHub re-creates the toolbar ([#138](https://github.com/lamngockhuong/github-flex/issues/138)) ([6d2e640](https://github.com/lamngockhuong/github-flex/commit/6d2e6408f1125d70ec7feb325af17a763fe69a26)), refs [#137](https://github.com/lamngockhuong/github-flex/issues/137)
+* **gif-picker:** use the visible toolbar and follow the GitHub theme ([#133](https://github.com/lamngockhuong/github-flex/issues/133)) ([1f2d8f8](https://github.com/lamngockhuong/github-flex/commit/1f2d8f8c161698b4869aa1c1152bd76d3b6ef6b0)), refs [#124](https://github.com/lamngockhuong/github-flex/issues/124) [#127](https://github.com/lamngockhuong/github-flex/issues/127)
+* **i18n:** correct settings storage FAQ and add Japanese credits ([#142](https://github.com/lamngockhuong/github-flex/issues/142)) ([6d8843f](https://github.com/lamngockhuong/github-flex/commit/6d8843f2a6e1e1f910a326fe49ba652a4747e00c))
+* **i18n:** make Vietnamese copy read more naturally ([#141](https://github.com/lamngockhuong/github-flex/issues/141)) ([83f85cd](https://github.com/lamngockhuong/github-flex/commit/83f85cdfdb29433753d3eac94b0fa4c71841f636))
+* **image-lightbox:** show lightbox above fullscreen table and close it first on Esc ([#135](https://github.com/lamngockhuong/github-flex/issues/135)) ([025e914](https://github.com/lamngockhuong/github-flex/commit/025e914ca7d74428502d1a5b177a4635c3359a87))
+* **sidebar-toggle:** keep the file tree visible when the sidebar is hidden ([#134](https://github.com/lamngockhuong/github-flex/issues/134)) ([682063f](https://github.com/lamngockhuong/github-flex/commit/682063feed5d8752e5631711c56fed4ee1d05d2a))
+* **wide-layout:** cover pull request comments in GitHub's new page shell ([#139](https://github.com/lamngockhuong/github-flex/issues/139)) ([d1b3506](https://github.com/lamngockhuong/github-flex/commit/d1b3506c50a5502f275923c88097f0346fbb81b4))
+* **wide-layout:** widen issue pages and page headers in GitHub's new layout ([#132](https://github.com/lamngockhuong/github-flex/issues/132)) ([4bcf826](https://github.com/lamngockhuong/github-flex/commit/4bcf826f907f1654cd375058ff149a9496cfbca8))
+
 ## [0.0.16](https://github.com/lamngockhuong/github-flex/compare/v0.0.15...v0.0.16) (2026-10-19)
 
 
