@@ -201,3 +201,30 @@ html:not(.ghflex-wide-layout-disabled)
   div[class^="prc-PageLayout-ContentWrapper-"] {
   max-width: none;
 }
+
+/* New shell without .application-main (Dec 2026) */
+
+/* Class names here are "<Component>-module_<hash>_<name>", so match on <name> */
+
+/* Issue page */
+html:not(.ghflex-wide-layout-disabled)
+  #ui-service-main-content
+  div[class*="issueViewerContainer"]
+  div[class*="contentContainer"] {
+  max-width: none;
+}
+
+/* New issue page */
+html:not(.ghflex-wide-layout-disabled)
+  #ui-service-main-content
+  div[class*="createPaneContainer"] {
+  max-width: none;
+}
+
+/* Page header of releases, tags, branches, actions, pull requests, discussions */
+html:not(.ghflex-wide-layout-disabled)
+  :is(.application-main, #ui-service-main-content)
+  div[class^="prc-PageLayout-HeaderContent-"]
+  > div[class*="HeaderInner"] {
+  max-width: none;
+}
