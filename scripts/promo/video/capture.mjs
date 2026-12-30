@@ -280,22 +280,29 @@ scenes.zoom = async (s) => {
 };
 const names = process.argv.slice(2);
 const pick = names.length ? names : Object.keys(scenes);
-const res = await Promise.allSettled(
-  pick.map((n) =>
-    withPage(context, async (page) => {
-      const s = { page, cdp: await context.newCDPSession(page), r: {} };
-      try {
-        await scenes[n](s);
-      } finally {
-        fs.writeFileSync(`${OUT}/${n}.json`, JSON.stringify(s.r));
-      }
-    }),
-  ),
-);
-res.forEach((r, i) =>
-  console.log(
-    pick[i],
-    r.status === "fulfilled" ? "ok" : String(r.reason).slice(0, 300),
-  ),
-);
-process.exit(0);
+const shoot = (n) =>
+  withPage(context, async (page) => {
+    const s = { page, cdp: await context.newCDPSession(page), r: {} };
+    try {
+      await scenes[n](s);
+    } finally {
+      fs.writeFileSync(`${OUT}/${n}.json`, JSON.stringify(s.r));
+    }
+  });
+// Every page shares the stored sidebar state, so the scene that hides the sidebar runs after the others.
+const groups = [
+  pick.filter((n) => n !== "side"),
+  pick.filter((n) => n === "side"),
+];
+let failed = false;
+for (const group of groups) {
+  const res = await Promise.allSettled(group.map(shoot));
+  res.forEach((r, i) => {
+    failed ||= r.status === "rejected";
+    console.log(
+      group[i],
+      r.status === "fulfilled" ? "ok" : String(r.reason).slice(0, 300),
+    );
+  });
+}
+process.exit(failed ? 1 : 0);

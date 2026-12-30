@@ -14,8 +14,9 @@ const [first, ...rest] = process.argv.slice(2);
 const DURATION = 60;
 const WORKERS = 6;
 const run = (cmd, args) => {
-  if (spawnSync(cmd, args, { stdio: "inherit" }).status)
-    throw new Error(`${cmd} failed`);
+  const { status, signal, error } = spawnSync(cmd, args, { stdio: "inherit" });
+  if (status !== 0)
+    throw new Error(`${cmd} failed: ${error?.message ?? signal ?? status}`);
 };
 // soundtrack.m4a is already cut to the beat grid of timeline.js; the effects go on top of it.
 const addSound = (input, out, tmp) => {
@@ -33,14 +34,18 @@ const addSound = (input, out, tmp) => {
     ...["-movflags", "+faststart", out],
   ]);
 };
-const tempDir = () =>
-  fs.mkdtempSync(path.join(os.tmpdir(), "ghflex-video-"));
+const withTempDir = async (work) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ghflex-video-"));
+  try {
+    await work(tmp);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+};
 if (first === "--sound") {
   if (path.resolve(rest[0]) === path.resolve(rest[1]))
     throw new Error("Write to another file than the one being read");
-  const tmp = tempDir();
-  addSound(["-i", rest[0]], rest[1], tmp);
-  fs.rmSync(tmp, { recursive: true });
+  await withTempDir((tmp) => addSound(["-i", rest[0]], rest[1], tmp));
   process.exit();
 }
 const browser = await chromium.launch();
@@ -70,71 +75,71 @@ if (first === "--stills") {
 } else {
   const fps = Number(rest[0] || 60);
   const total = DURATION * fps;
-  const tmp = tempDir();
-  // Each worker encodes its own stretch; the parts are then joined without re-encoding.
-  const parts = await Promise.all(
-    Array.from({ length: WORKERS }, async (_, w) => {
-      const file = path.join(tmp, `${w}.mp4`);
-      const page = await open();
-      const ff = spawn(
-        "ffmpeg",
-        [
-          "-y",
-          "-loglevel",
-          "error",
-          "-f",
-          "image2pipe",
-          "-c:v",
-          "mjpeg",
-          "-r",
-          fps,
-          "-i",
-          "-",
-          "-vf",
-          "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-          "-c:v",
-          "libx264",
-          "-preset",
-          "medium",
-          "-crf",
-          "17",
-          "-threads",
-          "2",
-          "-colorspace",
-          "bt709",
-          "-color_primaries",
-          "bt709",
-          "-color_trc",
-          "bt709",
-          file,
-        ].map(String),
-        { stdio: ["pipe", "inherit", "inherit"] },
-      );
-      const done = new Promise((ok, no) =>
-        ff.on("close", (c) => (c ? no(new Error(`ffmpeg ${c}`)) : ok())),
-      );
-      for (
-        let i = Math.round((total * w) / WORKERS);
-        i < Math.round((total * (w + 1)) / WORKERS);
-        i++
-      ) {
-        if (!ff.stdin.write(await shoot(page, i / fps)))
-          await new Promise((r) => ff.stdin.once("drain", r));
-      }
-      ff.stdin.end();
-      await done;
-      return file;
-    }),
-  );
-  fs.writeFileSync(
-    path.join(tmp, "list.txt"),
-    parts.map((p) => `file '${p}'`).join("\n"),
-  );
-  addSound(
-    ["-f", "concat", "-safe", "0", "-i", path.join(tmp, "list.txt")],
-    first,
-    tmp,
-  );
-  fs.rmSync(tmp, { recursive: true });
+  await withTempDir(async (tmp) => {
+    // Each worker encodes its own stretch; the parts are then joined without re-encoding.
+    const parts = await Promise.all(
+      Array.from({ length: WORKERS }, async (_, w) => {
+        const file = path.join(tmp, `${w}.mp4`);
+        const page = await open();
+        const ff = spawn(
+          "ffmpeg",
+          [
+            "-y",
+            "-loglevel",
+            "error",
+            "-f",
+            "image2pipe",
+            "-c:v",
+            "mjpeg",
+            "-r",
+            fps,
+            "-i",
+            "-",
+            "-vf",
+            "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "medium",
+            "-crf",
+            "17",
+            "-threads",
+            "2",
+            "-colorspace",
+            "bt709",
+            "-color_primaries",
+            "bt709",
+            "-color_trc",
+            "bt709",
+            file,
+          ].map(String),
+          { stdio: ["pipe", "inherit", "inherit"] },
+        );
+        const done = new Promise((ok, no) =>
+          ff.on("close", (c) => (c ? no(new Error(`ffmpeg ${c}`)) : ok())),
+        );
+        for (
+          let i = Math.round((total * w) / WORKERS);
+          i < Math.round((total * (w + 1)) / WORKERS);
+          i++
+        ) {
+          if (!ff.stdin.write(await shoot(page, i / fps)))
+            await new Promise((r) => ff.stdin.once("drain", r));
+        }
+        ff.stdin.end();
+        await done;
+        return file;
+      }),
+    );
+    fs.writeFileSync(
+      path.join(tmp, "list.txt"),
+      parts.map((p) => `file '${p}'`).join("\n"),
+    );
+    addSound(
+      ["-f", "concat", "-safe", "0", "-i", path.join(tmp, "list.txt")],
+      first,
+      tmp,
+    );
+  });
 }
 await browser.close();
