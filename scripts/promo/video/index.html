@@ -1,0 +1,166 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>GitHub Flex: before and after</title>
+<!-- 60 s promo video, 1920x1080. window.seek(t) draws the frame at second t. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative; background: #12101f; color: #fff;
+    font-family: Inter, -apple-system, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .abs, .g, .win, .win img, .head { position: absolute; }
+  .g { inset: 0; }
+  #marks path { fill: none; stroke: #fff; stroke-width: 70; stroke-linecap: round; stroke-linejoin: round; }
+  .win { left: 210px; top: 196px; width: 1500px; height: 884px; border-radius: 16px 16px 0 0; background: #fff; overflow: hidden; }
+  .shadow { position: absolute; left: 210px; top: 196px; width: 1500px; height: 960px; border-radius: 16px; box-shadow: 0 0 0 1px #ffffff30, 0 30px 90px #06020fb0; }
+  .bar { position: absolute; inset: 0 0 auto; height: 40px; background: #e9e6f2; display: flex; align-items: center; gap: 9px; padding: 0 18px; }
+  .bar i { width: 13px; height: 13px; border-radius: 50%; background: #c3bcd6; }
+  .bar b { position: absolute; left: 50%; transform: translateX(-50%); padding: 4px 90px; border-radius: 8px; background: #fff; color: #655d7a; font-size: 15px; font-weight: 500; }
+  .page { position: absolute; left: 0; top: 40px; width: 1500px; height: 844px; }
+  .page img { left: 0; top: 0; width: 1500px; height: 844px; }
+  .head { left: 210px; top: 62px; width: 1180px; font-size: 68px; line-height: 1.15; font-weight: 750; letter-spacing: -0.025em; white-space: nowrap; display: flex; align-items: center; gap: 24px; }
+  .head svg { width: 78px; height: 78px; }
+  #sw { left: 1412px; top: 68px; width: 298px; height: 68px; border-radius: 34px; background: #0d081c80; box-shadow: inset 0 0 0 1px #ffffff2e; font-size: 27px; font-weight: 650; }
+  #thumb { left: 6px; top: 6px; width: 143px; height: 56px; border-radius: 28px; }
+  #sw span { position: absolute; top: 0; width: 143px; height: 68px; display: grid; place-items: center; }
+  .waste { position: absolute; top: 92px; bottom: 0; display: grid; place-items: center; font-size: 30px; font-weight: 700; color: #5a2fb0;
+    background: repeating-linear-gradient(135deg, #8957e552 0 10px, #8957e526 10px 20px); }
+  .waste span { background: #fff; padding: 8px 20px; border-radius: 30px; }
+  #popup { left: 1130px; top: 230px; width: 550px; height: 760px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px #0002, 0 30px 90px #1a0a3cb8; transform-origin: 90% 0; }
+  #popup img { position: absolute; left: 0; top: 0; width: 550px; height: 760px; }
+  #div { top: 40px; width: 6px; height: 844px; background: #8957e5; }
+  #div b { position: absolute; left: -29px; top: 390px; width: 64px; height: 64px; border-radius: 50%; background: #8957e5; display: grid; place-items: center; box-shadow: 0 6px 24px #0006; }
+  .tag { position: absolute; top: 700px; padding: 10px 26px; border-radius: 40px; font-size: 32px; font-weight: 700; white-space: nowrap; }
+  .key { position: absolute; top: 780px; height: 130px; border-radius: 24px; background: linear-gradient(#3a2c5e, #251a42); display: grid; place-items: center; font-size: 54px; font-weight: 700; }
+  #end { inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; }
+  #end .logo svg { width: 210px; height: 210px; border-radius: 40px; box-shadow: 0 24px 80px #06020f90; display: block; }
+  #end h1 { font-size: 132px; letter-spacing: -0.035em; line-height: 1; margin: 44px 0 34px; font-weight: 780; }
+  #end .free { display: flex; align-items: center; gap: 22px; font-size: 46px; font-weight: 600; }
+  #end .free img { width: 58px; height: 58px; }
+  #end .url { margin-top: 46px; font-size: 44px; font-weight: 700; padding: 18px 46px; border-radius: 60px; background: #fff; color: #5a2fb0; }
+</style>
+<div id="grounds"></div>
+<svg id="marks" class="g" viewBox="0 0 1920 1080"><path d="M-60 520V-60H620"/><path d="M1300 -60H1980V520"/><path d="M-60 640V1140H620"/><path d="M1300 1140H1980V640"/></svg>
+<div id="world" class="g" style="transform-origin:0 0"></div>
+<div id="keys" class="g"><div class="key" style="left:760px;width:200px">Alt</div><div class="key" style="left:984px;width:150px">M</div></div>
+<div id="heads"></div>
+<div id="sw" class="abs"><div id="thumb" class="abs"></div><span style="left:6px">Before</span><span style="left:149px">After</span></div>
+<div id="end" class="abs"><div class="logo"></div><h1>GitHub Flex</h1><div class="free"><img src="../../../website/public/chrome-logo.svg"><img src="../../../website/public/firefox-logo.svg"><span>Free for Chrome and Firefox</span></div><div class="url">github-flex.ohnice.app</div></div>
+<script src="timeline.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), RAW = "../raw/video/";
+const clamp = (x) => Math.max(0, Math.min(1, x)), lerp = (a, b, k) => a + (b - a) * k;
+const io = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2), out = (x) => 1 - (1 - x) ** 3;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const add = (parent, html) => { parent.insertAdjacentHTML("beforeend", html); return parent.lastElementChild; };
+// Value of [[time, ...values], ...]: rests on a key, then eases over the last `d` seconds before the next one.
+const keyed = (keys, t, d) => {
+  let i = keys.findLastIndex((k) => k[0] <= t); if (i < 0) i = 0;
+  const a = keys[i], b = keys[i + 1]; if (!b) return a.slice(1);
+  const k = io(seg(t, Math.max(a[0], b[0] - d), b[0]));
+  return a.slice(1).map((v, n) => lerp(v, b[n + 1], k));
+};
+const last = (list, t) => list.findLast((x) => x[0] <= t);
+
+const world = $("#world");
+for (const s of SCENES) {
+  s.ground = add($("#grounds"), `<div class="g" style="background:radial-gradient(70% 85% at 85% 0%, ${s.color[0]} 0%, transparent 100%),radial-gradient(70% 80% at 8% 100%, ${s.color[1]} 0%, transparent 100%),${s.color[2]}"></div>`);
+  if (!s.shots) continue;
+  s.el = add(world, `<div class="g"><div class="shadow"></div><div class="win"><div class="page"></div><div class="bar"><i></i><i></i><i></i><b>github.com</b></div></div></div>`);
+  s.page = $(".page", s.el);
+  s.imgs = s.shots.map(([, name]) => add(s.page, `<img src="${RAW}${name}.png">`));
+}
+const heads = HEADS.map(([, text]) => add($("#heads"), `<div class="head">${text.startsWith("Meet") ? "<div class='logo' style='display:flex'></div>" : ""}<span>${text}</span></div>`));
+
+// Extras that belong to one scene
+const wide = SCENES[0], gif = SCENES.find((s) => s.id === "gif");
+const waste = [["left:0;width:15.3%"], ["right:0;width:15.3%"]].map(([p]) => add(wide.page, `<div class="waste" style="${p}"><span>Unused</span></div>`));
+const divider = add($(".win", wide.el), `<div id="div" class="abs"><b><svg width="36" height="24" viewBox="0 0 36 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 2 12l8 9M26 3l8 9-8 9"/></svg></b><div class="tag" style="right:28px;background:#3d3752">Before</div><div class="tag" style="left:34px;background:#8957e5">After</div></div>`);
+const popup = add(wide.el, `<div id="popup" class="abs"><img src="${RAW}popup-on.png"><img src="${RAW}popup-off.png" style="clip-path:inset(15.5% 0 73% 0)"></div>`);
+const gifMask = add(gif.page, `<div class="abs" style="left:72.6%;top:55.3%;width:2.5%;height:4%;background:${GIF_BAR}"></div>`);
+const gifGrid = add(gif.page, `<div class="abs" style="left:29.1%;top:28.1%;width:41.8%;height:58.8%;background:#fff"></div>`);
+const gifText = add(gif.page, `<div class="abs" style="left:31.1%;top:22.8%;width:20%;height:3.6%;background:#fff;color:#1f2328;font-size:14px;line-height:31px"></div>`);
+const gifMark = add(gif.page, `<div class="abs" style="left:1086px;top:462px;width:44px;height:44px;border-radius:12px;border:3px solid #8957e5;box-shadow:0 0 0 6px #8957e533"></div>`);
+const ring = add(world, `<div class="abs" style="border-radius:50%;border:5px solid #8957e5"></div>`);
+const cursor = add(world, `<svg class="abs" width="46" height="56" viewBox="0 0 46 56" style="left:0;top:0;transform-origin:4px 3px;filter:drop-shadow(0 4px 6px #0006)"><path d="M4 3v40l10-9 7 16 8-4-7-15h14z" fill="#17121f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`);
+
+const SLIDE = 0.6; // seconds one window takes to replace the last
+window.seek = (t) => {
+  const cur = SCENES.findLast((s) => s.at <= t) || SCENES[0], n = SCENES.indexOf(cur);
+  SCENES.forEach((s, i) => {
+    s.ground.style.opacity = i > n ? 0 : i === 0 ? 1 : seg(t, s.at - 0.1, s.at + SLIDE);
+  });
+  $("#marks").style.opacity = 0.07 + 0.05 * seg(t, END, END + 1);
+  $("#marks").style.transform = `scale(${1.04 - 0.05 * Math.sin(t / 7)})`; $("#marks").style.transformOrigin = "50% 50%";
+
+  // Camera, in fractions of the page picture
+  const cam = cur.cam ? keyed(cur.cam, t, 0.7) : [0.5, 0.5, 1], z = cam[2];
+  const fx = lerp(960, 210 + cam[0] * 1500, clamp((z - 1) * 5)), fy = lerp(540, 236 + cam[1] * 844, clamp((z - 1) * 5));
+  world.style.transform = `translate(${960 - fx * z}px, ${540 - fy * z}px) scale(${z})`;
+
+  SCENES.forEach((s, i) => {
+    if (!s.el) return;
+    const next = SCENES[i + 1], inn = i ? out(seg(t, s.at, s.at + SLIDE)) : 1, gone = out(seg(t, next.at, next.at + SLIDE));
+    s.el.style.display = (i === 0 || t >= s.at) && gone < 1 ? "" : "none";
+    s.el.style.transform = `translateX(${(1 - inn) * 1920 - gone * 1920}px)`;
+    s.imgs.forEach((im, k) => { const at = s.shots[k][0]; im.style.opacity = k === 0 ? 1 : seg(t, at, at + (s.shots[k][2] ?? 0.12)); });
+  });
+
+  // Wide layout: page widens when the toggle is clicked, then a divider compares both
+  const [showBefore] = keyed(WIDE.sweep, t, 1.1);
+  wide.imgs[1].style.clipPath = `inset(0 0 0 ${showBefore * 100}%)`;
+  divider.style.left = `${showBefore * 1500 - 3}px`; divider.style.opacity = clamp(showBefore * 25);
+  waste.forEach((w) => { w.style.opacity = seg(t, WIDE.waste, WIDE.waste + 0.35) * (1 - seg(t, WIDE.popup, WIDE.popup + 0.3)); });
+  const pop = out(seg(t, WIDE.popup + 0.1, WIDE.popup + 0.5)) * (1 - seg(t, WIDE.close, WIDE.close + 0.25));
+  popup.style.opacity = pop; popup.style.transform = `scale(${0.94 + 0.06 * pop})`;
+  popup.lastElementChild.style.opacity = 1 - seg(t, WIDE.flip, WIDE.flip + 0.15);
+
+  // GIF picker: the button does not exist until the extension adds it, then the search is typed
+  gifMask.style.opacity = 1 - seg(t, GIF.button, GIF.button + 0.1);
+  const mark = out(seg(t, GIF.button, GIF.button + 0.3)), open = t >= GIF.open;
+  gifMark.style.opacity = open ? 0 : mark; gifMark.style.transform = `scale(${1.8 - 0.8 * mark})`;
+  gifMask.style.display = open ? "none" : "";
+  gifGrid.style.display = open && t < GIF.result ? "" : "none";
+  gifText.style.display = open && t < GIF.typed[3] ? "" : "none";
+  gifText.textContent = "cat".slice(0, GIF.typed.filter((x) => t >= x).length);
+
+  // Alt + M key caps
+  const kIn = out(seg(t, KEYS.show, KEYS.show + 0.35)) * (1 - seg(t, KEYS.hide, KEYS.hide + 0.3)), down = seg(t, KEYS.press - 0.12, KEYS.press) * (1 - seg(t, KEYS.press + 0.25, KEYS.press + 0.45));
+  $("#keys").style.opacity = kIn;
+  document.querySelectorAll(".key").forEach((k) => { k.style.transform = `translateY(${(1 - kIn) * 30 + down * 9}px)`; k.style.boxShadow = `0 ${12 - down * 9}px 0 #160e2b, 0 ${30 - down * 12}px 50px #06020f80, inset 0 0 0 3px rgba(196,165,255,${0.3 + 0.7 * down})`; });
+
+  // Cursor travels on a shallow arc and settles before each click
+  if (cur.cursor && t >= cur.cursor[0][0]) {
+    const c = cur.cursor, [px, py] = keyed(c, t, 0.75), end = SCENES[n + 1].at;
+    const hide = cur.cursorEnd ?? end, k = 1 / Math.sqrt(z), press = Math.max(...c.filter((q) => q[3]).map((q) => (1 - Math.abs(t - q[0]) / 0.13)), 0);
+    const x = 210 + px * 1500, y = 236 + py * 844;
+    cursor.style.opacity = seg(t, c[0][0], c[0][0] + 0.25) * (1 - seg(t, hide - 0.25, hide));
+    cursor.style.transform = `translate(${x - 4}px, ${y - 3}px) scale(${k * (1 - 0.16 * press)})`;
+  } else cursor.style.opacity = 0;
+  const hit = last(CLICKS, t);
+  if (hit && t - hit[0] < 0.55) {
+    const p = (t - hit[0]) / 0.55, r = (18 + 52 * out(p)) / Math.sqrt(z);
+    Object.assign(ring.style, { opacity: 1 - p, left: `${210 + hit[1] * 1500 - r}px`, top: `${236 + hit[2] * 844 - r}px`, width: `${2 * r}px`, height: `${2 * r}px` });
+  } else ring.style.opacity = 0;
+
+  // Headline and Before/After switch step aside while the camera is close
+  const clear = 1 - clamp((z - 1) / 0.08), leave = 1 - seg(t, END - 0.05, END + 0.25);
+  heads.forEach((h, i) => {
+    const at = HEADS[i][0], to = HEADS[i + 1]?.[0] ?? END, a = i ? out(seg(t, at, at + 0.4)) : 1, b = seg(t, to - 0.2, to);
+    h.style.opacity = a * (1 - b) * clear; h.style.transform = `translateY(${(1 - a) * 26 - b * 14}px)`; h.style.visibility = t < to && (t >= at || !i) ? "" : "hidden";
+  });
+  const at = last(SWITCH, t), k = out(seg(t, at[0], at[0] + 0.25)), v = at === SWITCH[0] ? 0 : at[1] ? k : 1 - k;
+  $("#thumb").style.transform = `translateX(${v * 143}px)`;
+  $("#thumb").style.background = v > 0.5 ? "#8957e5" : "#5b5274"; $("#thumb").style.boxShadow = "0 0 0 1px #ffffff40";
+  $("#sw").style.opacity = clear * leave;
+
+  const e = (a) => out(seg(t, END + a, END + a + 0.6)), endEl = $("#end");
+  endEl.style.visibility = t >= END ? "" : "hidden";
+  [...endEl.children].forEach((c, i) => { const p = e(i * 0.28); c.style.opacity = p; c.style.transform = `translateY(${(1 - p) * 40}px)`; });
+};
+window.ready = (async () => {
+  const svg = LOGO; document.querySelectorAll(".logo").forEach((l) => { l.innerHTML = svg; });
+  await Promise.all([...document.images].map((i) => i.decode()));
+  seek(0);
+})();
+// Open index.html#play to watch it in a browser
+if (location.hash === "#play") ready.then(() => { const s = performance.now(); (function f() { seek(((performance.now() - s) / 1000) % 60); requestAnimationFrame(f); })(); });
+</script>
