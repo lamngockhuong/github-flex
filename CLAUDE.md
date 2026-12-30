@@ -26,6 +26,13 @@ pnpm test:watch       # Run tests in watch mode
 # compose: → assets/store-*.png (gitignored), website/public/
 node scripts/promo/capture.mjs && node scripts/promo/compose.mjs
 
+# Promo video (60 s, 1080p60). Needs ffmpeg; edit text and timing in scripts/promo/video/timeline.js
+# capture: test browser → scripts/promo/raw/video/ (gitignored)
+node scripts/promo/video/capture.mjs && node scripts/promo/video/render.mjs assets/promo-video-1920x1080.mp4
+# Sound only, without redrawing the picture (music: scripts/promo/video/soundtrack.m4a, already cut to the beat grid;
+# effects: the cue list in scripts/promo/video/effects.mjs)
+node scripts/promo/video/render.mjs --sound in.mp4 out.mp4
+
 # Website (landing page)
 cd website
 pnpm install          # Install website dependencies
