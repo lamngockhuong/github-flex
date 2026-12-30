@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.18](https://github.com/lamngockhuong/github-flex/compare/v0.0.17...v0.0.18) (2026-12-30)
+
+
+### Bug Fixes
+
+* **edit-history:** keep line breaks when comparing edits ([#145](https://github.com/lamngockhuong/github-flex/issues/145)) ([4fca4a6](https://github.com/lamngockhuong/github-flex/commit/4fca4a60aeab8d5f75d98b7e2eaf0548001eebe1))
+* **table-expand:** open the row when clicking a cut-off image ([#146](https://github.com/lamngockhuong/github-flex/issues/146)) ([389aed8](https://github.com/lamngockhuong/github-flex/commit/389aed8ab19ca2e24ba41b1ad3e9c55ce2123d15))
+
 ## [0.0.17](https://github.com/lamngockhuong/github-flex/compare/v0.0.16...v0.0.17) (2026-12-29)
 
 
