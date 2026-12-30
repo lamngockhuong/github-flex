@@ -20,8 +20,11 @@ pnpm lint:fix         # Auto-fix linting issues
 pnpm test             # Run tests
 pnpm test:watch       # Run tests in watch mode
 
-# Assets (convert SVG promo images to PNG)
-cd assets && for f in *.svg; do rsvg-convert "$f" -o "${f%.svg}.png"; done
+# Screenshots for the stores, website and READMEs (real captures from live GitHub)
+# Needs cwebp and the test browser from the github-live-test skill
+# capture: raw captures → scripts/promo/raw/ (gitignored)
+# compose: → assets/store-*.png (gitignored), website/public/
+node scripts/promo/capture.mjs && node scripts/promo/compose.mjs
 
 # Website (landing page)
 cd website

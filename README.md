@@ -52,7 +52,7 @@
 A cross-browser extension (Chrome & Firefox) that enhances GitHub's interface with productivity features.
 
 <p align="center">
-  <img src="assets/promo-banner-1280x800.svg" alt="GitHub Flex" width="640" />
+  <img src="website/public/screenshots/overview.webp" alt="GitHub Flex" width="640" />
 </p>
 
 ## Features
@@ -65,12 +65,16 @@ A cross-browser extension (Chrome & Firefox) that enhances GitHub's interface wi
 - **Edit History** - Enhanced diff viewer with split/unified/preview modes for comment edits
 
 <p align="center">
-  <img src="assets/promo-02-wide-layout-1280x800.svg" alt="Wide Layout" width="400" />
-  <img src="assets/promo-03-lightbox-1280x800.svg" alt="Image Lightbox" width="400" />
+  <img src="website/public/screenshots/wide-layout.webp" alt="Wide Layout" width="400" />
+  <img src="website/public/screenshots/table-expand.webp" alt="Table Expand" width="400" />
 </p>
 <p align="center">
-  <img src="assets/promo-04-gif-picker-1280x800.svg" alt="GIF Picker" width="400" />
-  <img src="assets/promo-05-sidebar-toggle-1280x800.svg" alt="Sidebar Toggle" width="400" />
+  <img src="website/public/screenshots/edit-history.webp" alt="Edit History" width="400" />
+  <img src="website/public/screenshots/lightbox.webp" alt="Image Lightbox" width="400" />
+</p>
+<p align="center">
+  <img src="website/public/screenshots/gif-picker.webp" alt="GIF Picker" width="400" />
+  <img src="website/public/screenshots/sidebar-toggle.webp" alt="Sidebar Toggle" width="400" />
 </p>
 
 ## Installation

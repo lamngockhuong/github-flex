@@ -52,7 +52,7 @@
 Tiện ích cho Chrome và Firefox, giúp bạn dùng GitHub thoải mái và hiệu quả hơn.
 
 <p align="center">
-  <img src="assets/promo-banner-1280x800.svg" alt="GitHub Flex" width="640" />
+  <img src="website/public/screenshots/overview.webp" alt="GitHub Flex" width="640" />
 </p>
 
 ## Tính năng
@@ -65,12 +65,16 @@ Tiện ích cho Chrome và Firefox, giúp bạn dùng GitHub thoải mái và hi
 - **Lịch sử chỉnh sửa** - So sánh các lần sửa bình luận ở chế độ Split, Unified hoặc Preview
 
 <p align="center">
-  <img src="assets/promo-02-wide-layout-1280x800.svg" alt="Bố cục rộng" width="400" />
-  <img src="assets/promo-03-lightbox-1280x800.svg" alt="Xem ảnh toàn màn hình" width="400" />
+  <img src="website/public/screenshots/wide-layout.webp" alt="Bố cục rộng" width="400" />
+  <img src="website/public/screenshots/table-expand.webp" alt="Mở rộng bảng" width="400" />
 </p>
 <p align="center">
-  <img src="assets/promo-04-gif-picker-1280x800.svg" alt="Chèn GIF" width="400" />
-  <img src="assets/promo-05-sidebar-toggle-1280x800.svg" alt="Ẩn/hiện thanh bên" width="400" />
+  <img src="website/public/screenshots/edit-history.webp" alt="Lịch sử chỉnh sửa" width="400" />
+  <img src="website/public/screenshots/lightbox.webp" alt="Xem ảnh toàn màn hình" width="400" />
+</p>
+<p align="center">
+  <img src="website/public/screenshots/gif-picker.webp" alt="Chèn GIF" width="400" />
+  <img src="website/public/screenshots/sidebar-toggle.webp" alt="Ẩn/hiện thanh bên" width="400" />
 </p>
 
 ## Cài đặt
