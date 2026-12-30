@@ -37,7 +37,7 @@ async function save(shot, name, { x = 0, y = 0, width, height }) {
     format: "png",
     clip: { x: x + scroll[0], y: y + scroll[1], width, height, scale: 1 },
   });
-  fs.writeFileSync(`${RAW_DIR}/${name}.png`, Buffer.from(data, "base64"));
+  shot.files[`${name}.png`] = Buffer.from(data, "base64");
 }
 
 const heightFor = (panel, width) =>
@@ -82,6 +82,17 @@ const hideRepoCounts = (page) =>
     }
   });
 
+// Click a persisted toggle only when it is not in the wanted state yet, so a
+// state left over from an earlier session cannot swap Before and After.
+async function setToggle(page, button, attribute, onLabel, on) {
+  const isOn = (await button.getAttribute(attribute, WAIT)) === onLabel;
+  if (isOn !== on) {
+    await button.click(WAIT);
+    await pause(page, 1000);
+  }
+  return isOn;
+}
+
 const scenes = {
   async "wide-layout"(shot) {
     const width = 1720;
@@ -105,7 +116,7 @@ const scenes = {
         right: Math.max(...rects.map((r) => r.right)) / innerWidth,
       };
     }, y);
-    fs.writeFileSync(`${RAW_DIR}/wide-layout.json`, JSON.stringify(edges));
+    shot.files["wide-layout.json"] = JSON.stringify(edges);
     await save(shot, "wide-layout-before", clip);
     await setWide(shot.page, true);
     await pause(shot.page);
@@ -135,12 +146,19 @@ const scenes = {
       width: Math.round(box.width) + 48,
     };
     clip.height = heightFor(PANELS.half, clip.width);
-    await pause(page);
-    await save(shot, "table-expand-before", clip);
-    await wrapper.locator('button[title="Expand"]').click(WAIT);
-    await pause(page);
-    await save(shot, "table-expand-after", clip);
-    await wrapper.locator('button[title="Collapse"]').click(WAIT);
+    const button = wrapper.locator(
+      'button[title="Expand"], button[title="Collapse"]',
+    );
+    const setExpanded = (on) =>
+      setToggle(page, button, "title", "Collapse", on);
+    const wasExpanded = await setExpanded(false);
+    try {
+      await save(shot, "table-expand-before", clip);
+      await setExpanded(true);
+      await save(shot, "table-expand-after", clip);
+    } finally {
+      await setExpanded(wasExpanded);
+    }
   },
 
   async "edit-history"(shot) {
@@ -174,14 +192,28 @@ const scenes = {
     const button = page.locator(".ghflex-gif-btn").last();
     await button.scrollIntoViewIfNeeded(WAIT);
     await button.click(WAIT);
+    // The dialog opens with trending GIFs. Let them render first and mark them,
+    // so the wait below only accepts the results of the search.
+    await page
+      .locator(".ghflex-gif-item, .ghflex-gif-empty")
+      .first()
+      .waitFor(WAIT);
+    await page.evaluate(() => {
+      for (const el of document.querySelector(".ghflex-gif-content").children) {
+        el.dataset.trending = "true";
+      }
+    });
     await page.locator(".ghflex-gif-search-input").fill("cat");
-    await pause(page, 1500);
     await page.waitForFunction(
       () => {
-        const images = [...document.querySelectorAll(".ghflex-gif-item img")];
+        const items = [
+          ...document.querySelectorAll(
+            ".ghflex-gif-item:not([data-trending]) img",
+          ),
+        ];
         return (
-          images.length > 0 &&
-          images.slice(0, 9).every((img) => img.src.startsWith("blob:"))
+          items.length > 0 &&
+          items.slice(0, 9).every((img) => img.src.startsWith("blob:"))
         );
       },
       null,
@@ -200,11 +232,16 @@ const scenes = {
     await resize(shot, width, y + height);
     const clip = { y, width, height };
     const toggle = page.locator("#ghflex-sidebar-toggle");
-    await save(shot, "sidebar-toggle-before", clip);
-    await toggle.click(WAIT);
-    await pause(page, 1000);
-    await save(shot, "sidebar-toggle-after", clip);
-    await toggle.click(WAIT);
+    const setHidden = (on) =>
+      setToggle(page, toggle, "aria-label", "Show sidebar", on);
+    const wasHidden = await setHidden(false);
+    try {
+      await save(shot, "sidebar-toggle-before", clip);
+      await setHidden(true);
+      await save(shot, "sidebar-toggle-after", clip);
+    } finally {
+      await setHidden(wasHidden);
+    }
   },
 
   async popup(shot, context) {
@@ -231,7 +268,13 @@ const { context } = await connect();
 const run = (name) =>
   withPage(context, async (page) => {
     const cdp = await context.newCDPSession(page);
-    await scenes[name]({ page, cdp }, context);
+    const shot = { page, cdp, files: {} };
+    await scenes[name](shot, context);
+    // Write only when the whole scene worked, so a failure cannot leave a mix
+    // of new and old captures.
+    for (const [file, data] of Object.entries(shot.files)) {
+      fs.writeFileSync(`${RAW_DIR}/${file}`, data);
+    }
   });
 const selected = names.length ? names : Object.keys(scenes);
 const results = await Promise.allSettled(selected.map(run));

@@ -133,26 +133,29 @@ async function render(html, [width, height], scale, file) {
 async function renderScreenshot([name, html], index) {
   const number = String(index + 1).padStart(2, "0");
   const large = `${RAW_DIR}/${name}@2x.tmp.png`;
-  await Promise.all([
-    render(
-      html,
-      SCREENSHOT,
-      1,
-      `${ASSETS}/store-${number}-${name}-1280x800.png`,
-    ),
-    render(html, SCREENSHOT, 2, large),
-  ]);
-  const webp = `${PUBLIC}/screenshots/${name}.webp`;
-  execFileSync("cwebp", [
-    "-quiet",
-    "-q",
-    "84",
-    "-sharp_yuv",
-    large,
-    "-o",
-    webp,
-  ]);
-  fs.rmSync(large);
+  try {
+    await Promise.all([
+      render(
+        html,
+        SCREENSHOT,
+        1,
+        `${ASSETS}/store-${number}-${name}-1280x800.png`,
+      ),
+      render(html, SCREENSHOT, 2, large),
+    ]);
+    const webp = `${PUBLIC}/screenshots/${name}.webp`;
+    execFileSync("cwebp", [
+      "-quiet",
+      "-q",
+      "84",
+      "-sharp_yuv",
+      large,
+      "-o",
+      webp,
+    ]);
+  } finally {
+    fs.rmSync(large, { force: true });
+  }
 }
 
 try {
