@@ -189,7 +189,7 @@ export const featureName = {
   4. MutationObserver detects new tables on SPA navigation
   5. Adds drag-to-resize handles on column header borders
   6. Column widths persisted by header structure (same columns across different pages share widths)
-  7. Wraps each `tbody td`'s children in `div.ghflex-cell-clamp` (`max-height: 7.5em`) and caps column width at `40em`; only cells that genuinely overflow (`scrollHeight > clientHeight + 1`) get a gradient fade, and clicking one opens its whole row
+  7. Wraps each `tbody td`'s children in `div.ghflex-cell-clamp` (`max-height: 7.5em`) and caps column width at `40em`; only cells that genuinely overflow (`scrollHeight > clientHeight + 1`) get a gradient fade, and clicking one (padding included) opens its whole row. An image cut off by the clamp opens the row on the first click; the lightbox opens on the next one
 - **Submodules:**
   - `table-column-resize.js` (176 LOC): resize handles, drag events, width persistence keyed by header text and expand state (collapsed/expanded kept separately)
   - `table-column-toggle.js` (104 LOC): per-column hide/show buttons, "restore all" control

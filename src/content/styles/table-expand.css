@@ -157,6 +157,18 @@ tr:nth-child(even) .ghflex-cell-clamp {
   cursor: pointer;
 }
 
+/* The cell's padding toggles the row as well */
+table:not(.ghflex-cells-unclamped) td:has(> .ghflex-cell-clamped),
+.ghflex-row-open td:has(> .ghflex-cell-clamp) {
+  cursor: pointer;
+}
+
+/* The first click on a cut-off image opens the row, not the lightbox, so this
+   has to out-rank the lightbox's zoom-in cursor. */
+table:not(.ghflex-cells-unclamped) tr:not(.ghflex-row-open) .ghflex-image-cut {
+  cursor: pointer;
+}
+
 .ghflex-cell-clamped::after {
   content: "";
   position: absolute;

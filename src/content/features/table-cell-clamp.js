@@ -10,6 +10,7 @@ import {
 const STORAGE_KEY = "ghflex-table-cells-unclamped";
 const UNCLAMPED_CLASS = "ghflex-cells-unclamped";
 const ROW_OPEN_CLASS = "ghflex-row-open";
+const CUT_IMAGE_CLASS = "ghflex-image-cut";
 const DETECT_DEBOUNCE = 100;
 
 // Content that grows after wrapping - an image finishing load, a <details>
@@ -77,8 +78,18 @@ function detectOverflow(table) {
   const wrappers = [...table.querySelectorAll(".ghflex-cell-clamp")];
   // +1 tolerance: scrollHeight is off-by-one on fractional line heights
   const overflows = wrappers.map((w) => w.scrollHeight > w.clientHeight + 1);
+  // An overflowing cell can still show some of its images whole, so images are
+  // measured one by one against the edge of their own cell.
+  const images = [...table.querySelectorAll(".ghflex-cell-clamp img")];
+  const cuts = images.map((img) => {
+    const cell = img.closest(".ghflex-cell-clamp").getBoundingClientRect();
+    return img.getBoundingClientRect().bottom > cell.bottom + 1;
+  });
   wrappers.forEach((w, i) => {
     w.classList.toggle("ghflex-cell-clamped", overflows[i]);
+  });
+  images.forEach((img, i) => {
+    img.classList.toggle(CUT_IMAGE_CLASS, cuts[i]);
   });
 
   for (const row of openRows) row.classList.add(ROW_OPEN_CLASS);
@@ -92,6 +103,22 @@ function scheduleDetect(table) {
   );
 }
 
+// An image cut off by the clamp opens its row first; once it shows whole, the
+// next click does what it normally does (lightbox, link). Runs in the capture
+// phase because image-lightbox stops the event at the image itself.
+function onCutImageClick(e) {
+  if (!isClamping(e.currentTarget)) return;
+  // a modified click asks for the link in a new tab or window
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  if (!e.target.classList.contains(CUT_IMAGE_CLASS)) return;
+  const row = e.target.closest("tr");
+  if (row.classList.contains(ROW_OPEN_CLASS)) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+  row.classList.add(ROW_OPEN_CLASS);
+}
+
 // One delegated listener per table, not one per cell.
 function onTableClick(e) {
   // detectOverflow leaves the clamped markers stale while unclamped, so without
@@ -101,7 +128,11 @@ function onTableClick(e) {
   if (e.target.closest("a, button, img, input, select, textarea, summary")) {
     return;
   }
-  const wrapper = e.target.closest(".ghflex-cell-clamp");
+  // Resolved from the td, so its padding counts too: around an image that fills
+  // the cell, the padding is the only place left to click the row closed.
+  const wrapper = e.target
+    .closest("td")
+    ?.querySelector(":scope > .ghflex-cell-clamp");
   if (!wrapper) return;
 
   // Expanding is a row operation, not a cell one: one click releases every cell
@@ -169,6 +200,7 @@ export function addCellClamps(table, btnGroup) {
   }
 
   detectOverflow(table);
+  table.addEventListener("click", onCutImageClick, true);
   table.addEventListener("click", onTableClick);
   for (const type of CONTENT_EVENTS) {
     table.addEventListener(type, onCellContentSettled, true);
@@ -185,6 +217,7 @@ export function removeCellClamps(table) {
   if (!table?.dataset.ghflexCellClamp) return;
   delete table.dataset.ghflexCellClamp;
 
+  table.removeEventListener("click", onCutImageClick, true);
   table.removeEventListener("click", onTableClick);
   for (const type of CONTENT_EVENTS) {
     table.removeEventListener(type, onCellContentSettled, true);
@@ -199,6 +232,9 @@ export function removeCellClamps(table) {
   // about to be destroyed.
   closeOpenRows(table);
   table.classList.remove(UNCLAMPED_CLASS);
+  for (const img of table.querySelectorAll(`img.${CUT_IMAGE_CLASS}`)) {
+    img.classList.remove(CUT_IMAGE_CLASS);
+  }
 
   // Restore the original DOM exactly: move children back, drop the wrapper.
   for (const wrapper of table.querySelectorAll(".ghflex-cell-clamp")) {
